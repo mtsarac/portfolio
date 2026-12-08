@@ -167,13 +167,20 @@ ${c.education.map((e) => `<div class="edu"><div class="row"><span>${esc(e.school
 
 const skillLine = (g) => g.items.join(g.items[0].includes(":") ? "; " : ", ");
 
-const tex = (s) =>
-  s
-    .replace(/\\/g, "\\textbackslash{}")
-    .replace(/([&%$#_{}])/g, "\\$1")
-    .replace(/~/g, "\\textasciitilde{}")
-    .replace(/\^/g, "\\textasciicircum{}");
-const href = (l, text = l.text) => `\\href{${l.url.replace(/([%#])/g, "\\$1")}}{${tex(text)}}`;
+const texMap = {
+  "\\": "\\textbackslash{}",
+  "~": "\\textasciitilde{}",
+  "^": "\\textasciicircum{}",
+  "&": "\\&",
+  "%": "\\%",
+  "$": "\\$",
+  "#": "\\#",
+  _: "\\_",
+  "{": "\\{",
+  "}": "\\}",
+};
+const tex = (s) => s.replace(/[\\~^&%$#_{}]/g, (ch) => texMap[ch]);
+const href = (l, text = l.text) => `\\href{${l.url.replace(/[\\%#]/g, (ch) => (ch === "\\" ? "\\\\" : "\\" + ch))}}{${tex(text)}}`;
 const texItems = (arr) =>
   `\\begin{itemize}\n${arr.map((b) => `\\item ${tex(b)}`).join("\n")}\n\\end{itemize}`;
 const texProject = (p) =>
