@@ -10,5 +10,6 @@ dist-ssr
 !.env.example
 reports
 cv-src
+_archive
 *.log
 *.md
