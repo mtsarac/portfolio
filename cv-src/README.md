@@ -1,14 +1,14 @@
 # CV candidates
 
-Five designs, each in English and Turkish, built from one shared content file.
+Five designs (modern is the site CV, the other four are archived and not served), each in English and Turkish, built from one shared content file.
 
 | Design | Source | Engine |
 |---|---|---|
-| main | `main/cv-{en,tr}.html` | Chromium |
-| minimal | `minimal/cv-{en,tr}.html` | Chromium |
-| modern | `modern/cv-{en,tr}.html` | Chromium |
-| moderncv-banking | `moderncv-banking/cv-{en,tr}.tex` | pdflatex + moderncv |
-| moderncv-casual | `moderncv-casual/cv-{en,tr}.tex` | pdflatex + moderncv |
+| main (archived) | `archive/main/cv-{en,tr}.html` | Chromium |
+| minimal (archived) | `archive/minimal/cv-{en,tr}.html` | Chromium |
+| modern (site CV) | `modern/cv-{en,tr}.html` | Chromium |
+| moderncv-banking (archived) | `archive/moderncv-banking/cv-{en,tr}.tex` | pdflatex + moderncv |
+| moderncv-casual (archived) | `archive/moderncv-casual/cv-{en,tr}.tex` | pdflatex + moderncv |
 
 ```bash
 bun cv-src/build.mjs /tmp/cv-candidates

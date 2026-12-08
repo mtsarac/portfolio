@@ -216,11 +216,11 @@ ${c.skills.map((g) => `\\cvitem{${tex(g.heading)}}{${tex(skillLine(g))}}`).join(
 };
 
 const designs = {
-  main: { ext: "html", fn: main },
-  minimal: { ext: "html", fn: minimal },
+  "archive/main": { ext: "html", fn: main },
+  "archive/minimal": { ext: "html", fn: minimal },
   modern: { ext: "html", fn: modern },
-  "moderncv-banking": { ext: "tex", fn: (c) => moderncv(c, "banking", { geometry: "scale=0.92", hints: "28mm" }) },
-  "moderncv-casual": { ext: "tex", fn: (c) => moderncv(c, "casual", { geometry: "left=16mm,right=16mm,top=10mm,bottom=26mm,footskip=12mm", hints: "28mm" }) },
+  "archive/moderncv-banking": { ext: "tex", fn: (c) => moderncv(c, "banking", { geometry: "scale=0.92", hints: "28mm" }) },
+  "archive/moderncv-casual": { ext: "tex", fn: (c) => moderncv(c, "casual", { geometry: "left=16mm,right=16mm,top=10mm,bottom=26mm,footskip=12mm", hints: "28mm" }) },
 };
 
 for (const [name, d] of Object.entries(designs)) {

@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -12,15 +12,13 @@ run("bun", [join(root, "generate.mjs")]);
 mkdirSync(out, { recursive: true });
 const profile = mkdtempSync(join(tmpdir(), "cv-chromium-"));
 
-const designs = readdirSync(root, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && d.name !== "dist")
-  .map((d) => d.name);
+const designs = ["modern", ...readdirSync(join(root, "archive")).map((n) => `archive/${n}`)];
 
 for (const design of designs) {
   for (const file of readdirSync(join(root, design))) {
     const [, lang, ext] = file.match(/^cv-(\w+)\.(html|tex)$/) ?? [];
     if (!ext) continue;
-    const target = join(out, `${design}-${lang}.pdf`);
+    const target = join(out, `${basename(design)}-${lang}.pdf`);
     if (ext === "html") {
       run("chromium", [
         "--headless",

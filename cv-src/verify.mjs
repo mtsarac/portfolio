@@ -47,7 +47,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".pdf")).sort()) {
   const text = sh("pdftotext", ["-enc", "UTF-8", path, "-"]);
   for (const r of required) if (!text.includes(r)) fail(file, `missing text ${r}`);
   for (const f of forbidden) if (f.test(text)) fail(file, `forbidden text ${f}`);
-  const school = file.endsWith("-tr.pdf") ? /PAMUKKALE ÜNİVERSİTESİ|Pamukkale Üniversitesi/ : /PAMUKKALE UNIVERSITY|Pamukkale University/;
+  const school = /-(tr|Turkish)\.pdf$/.test(file) ? /PAMUKKALE ÜNİVERSİTESİ|Pamukkale Üniversitesi/ : /PAMUKKALE UNIVERSITY|Pamukkale University/;
   if (!school.test(text)) fail(file, "university name");
 
   const urls = sh("pdfinfo", ["-url", path])
