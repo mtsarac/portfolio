@@ -45,11 +45,11 @@
       "department": "Software Development",
       "period": "September 2026 - October 2026",
       "location": "Denizli, Türkiye",
-      "description": "Built a SQL Server backup management platform and an offline-first mail client, and made a small contribution to a company web app. Work covered backend services, databases, CI, and React and Flutter clients. References available on request.",
+      "description": "Built a multi-tenant backup platform for files, PostgreSQL and SQL Server and an offline-first mail client, and made a small contribution to a company web app. Work covered backend services, databases, CI, and React and Flutter clients. References available on request.",
       "highlights": {
         "backup": {
-          "title": "Backup Platform for Microsoft SQL Server",
-          "desc": "Built a centralized backup platform: an ASP.NET Core multi-tenant backend with Quartz.NET scheduling and PostgreSQL state, a Windows and Linux agent that polls for work, replica storage to local, central, SFTP, or Google Drive targets, and a React interface for jobs, runs, and restores. Set up CI and Docker packaging."
+          "title": "Backup Platform for Files, PostgreSQL and SQL Server",
+          "desc": "Built a centralized multi-tenant backup platform for files, PostgreSQL and SQL Server: an ASP.NET Core backend with Quartz.NET scheduling and PostgreSQL state, a Windows and Linux agent that polls for work, replica storage to local, central, SFTP, or Google Drive targets, and a React interface for jobs, runs, and restores. Set up CI and Docker packaging."
         },
         "kaydetmail": {
           "title": "Kaydetmail Mail Client",
@@ -126,7 +126,7 @@
     "backup": {
       "label": "Internship Project",
       "name": "Backup Platform",
-      "desc": "A centralized backup platform for Microsoft SQL Server. ASP.NET Core multi-tenant backend with Quartz.NET scheduling and PostgreSQL, an agent that polls for work and backs up to local, central, SFTP, or Google Drive targets, SignalR availability hints, and a React interface for jobs, runs, and restores.",
+      "desc": "A multi-tenant backup platform for files, PostgreSQL and SQL Server, with Windows and Linux agents. ASP.NET Core backend with Quartz.NET scheduling and PostgreSQL, agents that poll for work and back up to local, central, SFTP, or Google Drive targets, SignalR availability hints, and a React interface for jobs, runs, and restores.",
       "destination": "Open source, built during my internship",
       "cta": "View on GitHub"
     },
@@ -160,6 +160,9 @@
     "location": "Merkezefendi / Denizli",
     "openToWork": "Open to work",
     "intro": "Based in Denizli. You can reach me in Turkish or English for software development, internship, and project opportunities."
+  },
+  "meta": {
+    "description": "Muhammet Saraç - Computer Engineer and full-stack developer. Portfolio showcasing skills, projects, and experience."
   },
   "footer": {
     "builtWith": "Built with React & Tailwind CSS"

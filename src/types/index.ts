@@ -100,10 +100,12 @@ export interface Translations {
     openToWork: string
     intro: string
   }
+  meta: {
+    description: string
+  }
   footer: {
     builtWith: string
   }
-
 }
 
 export interface LogEvent {
