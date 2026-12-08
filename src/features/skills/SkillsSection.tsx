@@ -27,7 +27,6 @@ import type { IconType } from "react-icons";
 const skillData: SkillCategory[] = [
   {
     title: "skills.languages",
-    // Python and C++ hidden from site for now, icons kept below
     items: ["C#", "Java", "TypeScript", "SQL", "HTML", "CSS"],
   },
   {
@@ -48,7 +47,6 @@ const skillData: SkillCategory[] = [
   },
   {
     title: "skills.tools",
-    // AWS and Supabase hidden from site for now, icons kept below
     items: ["Git/GitHub", "Docker", "Linux"],
   },
 ];

@@ -36,6 +36,12 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang
+    const description = getValue(translations[lang] as unknown as Record<string, unknown>, 'meta.description')
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+      document.querySelector(selector)?.setAttribute('content', description)
+    }
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', lang === 'tr' ? 'tr_TR' : 'en_US')
+    document.querySelector('meta[property="og:locale:alternate"]')?.setAttribute('content', lang === 'tr' ? 'en_US' : 'tr_TR')
   }, [lang])
 
   return (

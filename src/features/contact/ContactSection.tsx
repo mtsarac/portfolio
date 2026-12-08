@@ -4,9 +4,9 @@ import { useI18n } from '../../hooks/useI18n'
 import { useLogger } from '../../hooks/useLogger'
 import { Section } from '../../components/Section'
 
-const contactItems: { label: string; href: string; type: string; icon: IconType; color: string }[] = [
-  { label: 'contact.email', href: 'mailto:mtsarac03@gmail.com', type: 'email', icon: FaEnvelope, color: '#EA4335' },
-  { label: 'contact.phone', href: 'tel:+905416148690', type: 'phone', icon: FaPhone, color: '#22C55E' },
+const contactItems: { label: string; href: string; type: string; icon: IconType; color: string; display?: string }[] = [
+  { label: 'contact.email', href: 'mailto:mtsarac03@gmail.com', type: 'email', icon: FaEnvelope, color: '#EA4335', display: 'mtsarac03@gmail.com' },
+  { label: 'contact.phone', href: 'tel:+905416148690', type: 'phone', icon: FaPhone, color: '#22C55E', display: '+90 541 614 8690' },
   { label: 'GitHub', href: 'https://github.com/mtsarac', type: 'github', icon: FaGithub, color: '#888' },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/mtsarac', type: 'linkedin', icon: FaLinkedin, color: '#0A66C2' },
   { label: 'contact.instagram', href: 'https://www.instagram.com/mtsarac0/', type: 'instagram', icon: FaInstagram, color: '#E4405F' },
@@ -15,6 +15,11 @@ const contactItems: { label: string; href: string; type: string; icon: IconType;
 export function ContactSection() {
   const { t, lang } = useI18n()
   const { logger } = useLogger()
+
+  const labelOf = (item: (typeof contactItems)[number]) => {
+    const name = item.label.startsWith('contact.') ? t(item.label) : item.label
+    return item.display ? `${name}: ${item.display}` : name
+  }
 
   const handleClick = (type: string) => {
     logger.logEvent('contact_click', { type, lang })
@@ -48,8 +53,8 @@ export function ContactSection() {
               onClick={() => handleClick(item.type)}
               className="flex items-center justify-center w-14 h-14 rounded-xl bg-neutral-100 border border-neutral-200 hover:shadow-md transition-colors dark:bg-neutral-800 dark:border-neutral-700"
               style={{ color: item.color }}
-              title={item.label.startsWith('contact.') ? t(item.label) : item.label}
-              aria-label={item.label.startsWith('contact.') ? t(item.label) : item.label}
+              title={labelOf(item)}
+              aria-label={labelOf(item)}
             >
               <item.icon size={24} aria-hidden="true" />
             </a>

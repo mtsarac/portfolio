@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Muhammet Saraç - CV</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 210mm; height: 297mm; overflow: hidden; }
+body { font-family: "Carlito", sans-serif; color: #1a1a1a; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+body { display: flex; font-size: 10.8pt; line-height: 1.32; }
+aside { width: 62mm; height: 297mm; background: #dae5f2; padding: 14mm 7mm; }
+aside h2 { font-size: 11.5pt; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 3mm; }
+aside section { margin-bottom: 9mm; }
+aside li { margin-bottom: 1.5mm; word-break: break-word; }
+aside li a { color: #0b4fa8; text-decoration: underline; }
+aside h4 { font-size: 9.6pt; margin: 3mm 0 1.2mm; }
+aside .skills li { margin-bottom: 0.8mm; }
+main { flex: 1; padding: 12mm 11mm 0 10mm; }
+h1 { font-size: 27pt; line-height: 1; font-weight: 700; }
+.sub { font-size: 11pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin: 2mm 0 4mm; }
+.summary { padding-bottom: 4mm; border-bottom: 0.3mm solid #000; }
+main h2 { font-size: 12pt; letter-spacing: 0.12em; text-transform: uppercase; margin: 5mm 0 2mm; }
+main .job { margin-bottom: 2.4mm; }
+.job h3 { font-size: 10.2pt; }
+.edu h3 { font-size: 10.6pt; letter-spacing: 0.05em; text-transform: uppercase; }
+.edu .meta { margin-bottom: 0.6mm; }
+main ul { margin: 0.6mm 0 0 0; }
+main li { padding-left: 4.5mm; position: relative; }
+main li::before { content: "•"; position: absolute; left: 0.5mm; }
+.proj { margin-bottom: 1.4mm; }
+.proj a { color: #0b4fa8; text-decoration: underline; }
+.edu { margin-bottom: 2.4mm; }
+
+</style>
+</head>
+<body>
+<aside>
+<section><h2>İletişim</h2><ul><li><a href="mailto:mtsarac03@gmail.com">mtsarac03@gmail.com</a></li><li><a href="tel:+905416148690">+90 541 614 8690</a></li><li><a href="https://github.com/mtsarac">github.com/mtsarac</a></li><li><a href="https://linkedin.com/in/mtsarac">linkedin.com/in/mtsarac</a></li><li><a href="https://msarac.me">msarac.me</a></li><li>Merkezefendi/Denizli</li></ul></section>
+<section class="skills"><h2>Yetenekler</h2><h4>Programlama Dilleri</h4><ul><li>C#, Java, TypeScript</li><li>SQL, HTML, CSS</li></ul><h4>Framework ve Teknolojiler</h4><ul><li>Frontend: React, Next.js</li><li>Mobil: React Native, Flutter, Expo</li><li>Backend: .NET, .NET Web API, NestJS, REST API</li><li>Veritabanı: PostgreSQL, MS SQL Server</li></ul><h4>Araçlar ve Yazılımlar</h4><ul><li>Git/GitHub, Docker, Linux</li></ul></section>
+</aside>
+<main>
+<h1>Muhammet Saraç</h1>
+<p class="sub">Bilgisayar Mühendisi</p>
+<p class="summary">Bilgisayar mühendisliği mezunu (Pamukkale Üniversitesi, Ekim 2026, 3.34/4.00 not ortalaması, onur öğrencisi). .NET, PostgreSQL ve React ile backend ağırlıklı web uygulamaları geliştiriyorum. Yazılım stajında çok kiracılı bir yedekleme platformu ve çevrimdışı öncelikli bir mail istemcisi geliştirdim. Junior yazılım geliştirici pozisyonları arıyorum.</p>
+<h2>Deneyim</h2>
+<div class="job"><h3>ADM Elektrik Dağıtım – BT Stajyeri, Denizli (Tem – Ağu 2026)</h3><ul><li>BT envanter ve zimmet için eksiksiz bir PostgreSQL veritabanı kurdum.</li><li>Müşteri talep case study: kapsam, gereksinimler, wireframe, React prototipi.</li><li>SAP, Jira ve Qlik süreçleri incelemesi.</li><li>Referans istenirse paylaşılır.</li></ul></div><div class="job"><h3>FLAP Yazılım – Yazılım Stajyeri, Denizli (Eyl – Eki 2026)</h3><ul><li>Dosya, PostgreSQL ve SQL Server için yedekleme platformu: çok kiracılı ASP.NET Core API, Windows ve Linux agent'ları, React arayüzü.</li><li>Çevrimdışı öncelikli IMAP/SMTP mail istemcisi: .NET 10 + PostgreSQL backend, Flutter uygulaması.</li><li>E-Mutabakat web uygulamasına küçük katkı: backend düzeltmeleri, erişilebilir arayüz.</li><li>Referans istenirse paylaşılır.</li></ul></div><div class="job"><h3>TNC Group / Social Office – BT Stajyeri (2026)</h3><ul><li>JSON tabanlı Python CLI uygulaması geliştirdim.</li><li>Excel dashboard, AutoCAD çizim ve Blender 3D oda teslim ettim.</li></ul></div>
+<h2>Projeler</h2>
+<p class="proj"><b>Adrenal Anomali Tespit Sistemi</b> – Tez projesi. JWT'li NestJS + PostgreSQL backend ve React Native MRI/AI uygulaması. Özel, detaylar istek üzerine.</p><p class="proj"><b>Backup Platform</b> – Dosya, PostgreSQL ve SQL Server için çok kiracılı yedekleme, Windows ve Linux agent'ları. Açık kaynak: <a href="https://github.com/mtsarac/backup-platform">backup-platform</a></p><p class="proj"><b>Kaydetmail</b> – Çevrimdışı öncelikli IMAP/SMTP istemcisi: .NET 10 + PostgreSQL backend, Flutter uygulaması. Açık kaynak: <a href="https://github.com/mtsarac/kaydetmail-mono">kaydetmail-mono</a></p><p class="proj"><b>Wanetra</b> – Kendi sunucunda çalışan internet ve WAN sağlığı izleyicisi: ASP.NET Core, React, SQLite, Docker. Açık kaynak: <a href="https://github.com/mtsarac/Wanetra">Wanetra</a></p>
+<h2>Eğitim</h2>
+<div class="edu"><h3>Pamukkale Üniversitesi</h3><p class="meta">2022 – 2026 | GNO: 3.34 | Onur Öğrencisi</p><ul><li>Veri yapıları, algoritmalar, veritabanları, işletim sistemleri.</li><li>Yazılım mühendisliği, web teknolojileri, bilgisayar ağları.</li><li>Makine öğrenmesi, yapay zeka, grafik, bulut bilişim.</li></ul></div><div class="edu"><h3>Maribor Üniversitesi</h3><p class="meta">Şubat – Temmuz 2025</p><ul><li>Erasmus değişim programı, C++ ile OOP.</li><li>Blender ile 3D animasyon ve grafik.</li></ul></div>
+</main>
+</body>
+</html>

@@ -1,11 +1,12 @@
 import AnimatedContent from "../../components/AnimatedContent";
 import { useI18n } from "../../hooks/useI18n";
 import { useLogger } from "../../hooks/useLogger";
+import { cvFiles } from "./cvFiles";
 
 export function HeroSection() {
   const { t, lang } = useI18n();
   const { logger } = useLogger();
-  const cvHref = lang === "en" ? "/cv/english/CV.pdf" : "/cv/turkish/CV.pdf";
+  const cvHref = cvFiles[lang];
 
   return (
     <section
