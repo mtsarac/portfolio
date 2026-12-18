@@ -11,11 +11,11 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="min-h-[calc(100vh-4rem)] px-4"
+      className="scroll-mt-16 min-h-[calc(100vh-4rem)] px-4"
     >
       <AnimatedContent distance={40} duration={0.7} threshold={0.12} className="flex flex-col items-center justify-center text-center min-h-[calc(100vh-4rem)]">
         <div className="hero-portrait w-56 h-56 mb-8 relative">
-          <picture tabIndex={0} className="hero-portrait-preview block w-full h-full rounded-full overflow-hidden shadow-sm isolate focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand dark:focus-visible:outline-brand-light">
+          <picture className="hero-portrait-preview block w-full h-full rounded-full overflow-hidden shadow-sm isolate">
             <source srcSet="/myself-400w.webp 400w, /myself-800w.webp 800w, /myself.webp 1008w" type="image/webp" sizes="(hover: hover) and (pointer: fine) 480px, 224px" />
             <img
               src="/myself.jpg"

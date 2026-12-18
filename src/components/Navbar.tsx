@@ -2,7 +2,7 @@ import { useI18n } from '../hooks/useI18n'
 import { useLogger } from '../hooks/useLogger'
 import { LangToggle } from '../features/i18n/LangToggle'
 import { ThemeToggle } from '../features/theme/ThemeToggle'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const NAV_ITEMS = ['about', 'experience', 'projects', 'skills', 'contact'] as const
 
@@ -12,6 +12,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
+  const menuToggleRef = useRef<HTMLButtonElement>(null)
+  const mobileMenuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -39,7 +41,25 @@ export function Navbar() {
     return () => observer.disconnect()
   }, [])
 
-  const close = () => setMenuOpen(false)
+  const close = () => {
+    setMenuOpen(false)
+    menuToggleRef.current?.focus()
+  }
+
+  useEffect(() => {
+    if (!menuOpen) return
+
+    mobileMenuRef.current?.querySelector<HTMLElement>('a[href], button')?.focus()
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setMenuOpen(false)
+      menuToggleRef.current?.focus()
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
 
   return (
     <nav
@@ -74,6 +94,7 @@ export function Navbar() {
         </div>
 
         <button
+          ref={menuToggleRef}
           className="sm:hidden p-2 text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -87,7 +108,7 @@ export function Navbar() {
       </div>
 
       {menuOpen && (
-        <div id="mobile-menu" className="sm:hidden border-t border-neutral-300 bg-white/95 backdrop-blur-lg shadow-md dark:border-neutral-700 dark:bg-neutral-950/95">
+        <div ref={mobileMenuRef} id="mobile-menu" className="sm:hidden border-t border-neutral-300 bg-white/95 backdrop-blur-lg shadow-md dark:border-neutral-700 dark:bg-neutral-950/95">
           <div className="px-4 py-4 flex flex-col items-center gap-4">
             {NAV_ITEMS.map((item) => (
               <a

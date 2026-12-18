@@ -34,7 +34,7 @@ export function ContactSection() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
           </span>
-          <span className="text-sm font-medium text-emerald-500">{t('contact.openToWork')}</span>
+          <span className="text-sm font-medium text-emerald-700 dark:text-emerald-400">{t('contact.openToWork')}</span>
         </div>
 
         {/* intro sentence */}

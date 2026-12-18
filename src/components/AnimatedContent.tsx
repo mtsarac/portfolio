@@ -74,7 +74,6 @@ function AnimatedContent({
       trigger: el,
       start: `top ${startPct}%`,
       onEnter: () => tl.play(),
-      onLeaveBack: () => tl.reverse(),
     })
 
     return () => {
