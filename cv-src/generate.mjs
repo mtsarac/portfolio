@@ -153,6 +153,7 @@ main li::before { content: "•"; position: absolute; left: 0.5mm; color: #3a5a9
 <ul>${contact.map((l) => `<li>${item(l)}</li>`).join("")}</ul>
 <h2>${esc(c.headings.skills)}</h2>
 <div class="skills">${skillsHtml(c)}</div>
+${c.languages ? `<h2>${esc(c.headings.languages)}</h2><ul>${c.languages.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
 </aside>
 <main>
 <section><h2>${esc(c.headings.summary)}</h2><p>${esc(c.summary)}</p></section>

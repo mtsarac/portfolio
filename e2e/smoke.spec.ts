@@ -1,6 +1,6 @@
 import { test, expect, type Locator } from '@playwright/test'
 
-const SECTION_IDS = ['hero', 'about', 'experience', 'projects', 'skills', 'contact']
+const SECTION_IDS = ['hero', 'projects', 'experience', 'skills', 'about', 'contact']
 
 const VIEWPORTS = [
   { width: 1440, height: 900 },

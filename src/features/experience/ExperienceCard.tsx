@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { FaRegCalendar, FaLocationDot, FaRegFileLines } from 'react-icons/fa6'
 import { useI18n } from '../../hooks/useI18n'
 import { useLogger } from '../../hooks/useLogger'
@@ -9,14 +10,14 @@ interface ExperienceCardProps {
 }
 
 export function ExperienceCard({ experience }: ExperienceCardProps) {
-  const { t, lang } = useI18n()
+  const { t, tList, lang } = useI18n()
   const { logger } = useLogger()
+  const [more, setMore] = useState(false)
 
-  const handleDocClick = (action: 'view' | 'download', documentType: string) => {
+  const handleDocClick = (documentType: string) => {
     logger.logEvent('experience_document_click', {
       experienceId: experience.id,
       documentType,
-      action,
       lang,
     })
   }
@@ -57,10 +58,29 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
         </div>
       </div>
 
-      {/* Description */}
-      <p className="text-sm leading-relaxed text-slate-600 dark:text-neutral-400">
-        {t(experience.descriptionKey)}
-      </p>
+      <ul role="list" className="space-y-2 text-sm leading-relaxed text-slate-600 dark:text-neutral-400">
+        {tList(experience.resultsKey).map((result) => (
+          <li key={result} className="flex gap-2">
+            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400 dark:bg-neutral-500" aria-hidden="true" />
+            {result}
+          </li>
+        ))}
+      </ul>
+
+      <button
+        type="button"
+        onClick={() => setMore(!more)}
+        aria-expanded={more}
+        className="mt-3 text-xs font-medium text-slate-600 underline-offset-2 hover:underline dark:text-neutral-400"
+      >
+        {t(more ? 'experience.less' : 'experience.more')}
+      </button>
+
+      {more && (
+        <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-neutral-400">
+          {t(experience.descriptionKey)}
+        </p>
+      )}
 
       {/* Highlights */}
       <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -107,30 +127,16 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
                 <span className="text-sm font-medium text-slate-700 dark:text-neutral-300">
                   {t(doc.labelKey)}
                 </span>
-                <span className="flex items-center gap-3">
-                  <a
-                    href={doc.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => handleDocClick('view', doc.type)}
-                    className="text-xs font-medium text-slate-600 underline-offset-2 hover:underline dark:text-neutral-400"
-                    aria-label={`${t(doc.labelKey)} - ${t('experience.view')}`}
-                  >
-                    {t('experience.view')}
-                  </a>
-                  <span className="text-slate-300 dark:text-neutral-600" aria-hidden="true">
-                    |
-                  </span>
-                  <a
-                    href={doc.href}
-                    download
-                    onClick={() => handleDocClick('download', doc.type)}
-                    className="text-xs font-medium text-slate-600 underline-offset-2 hover:underline dark:text-neutral-400"
-                    aria-label={`${t(doc.labelKey)} - ${t('experience.download')}`}
-                  >
-                    {t('experience.download')}
-                  </a>
-                </span>
+                <a
+                  href={doc.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => handleDocClick(doc.type)}
+                  className="text-xs font-medium text-slate-600 underline-offset-2 hover:underline dark:text-neutral-400"
+                  aria-label={`${t(doc.labelKey)} - PDF`}
+                >
+                  PDF
+                </a>
               </li>
             ))}
           </ul>

@@ -17,32 +17,20 @@ export interface Translations {
     documents: string
     certificate: string
     referenceLetter: string
-    view: string
-    download: string
-    viewDownload: string
+    more: string
+    less: string
     adm: {
       company: string
       department: string
       period: string
       location: string
       description: string
+      results: string[]
       highlights: {
         inventory: { title: string; desc: string }
         crm: { title: string; desc: string }
         enterprise: { title: string; desc: string }
         massguard: { title: string; desc: string }
-      }
-    }
-    tnc: {
-      company: string
-      program: string
-      period: string
-      description: string
-      highlights: {
-        python: { title: string; desc: string }
-        excel: { title: string; desc: string }
-        autocad: { title: string; desc: string }
-        blender: { title: string; desc: string }
       }
     }
   }
@@ -51,6 +39,7 @@ export interface Translations {
     subtitle: string
     cv: string
     description: string
+    status: string
   }
   about: {
     title: string
@@ -71,7 +60,8 @@ export interface Translations {
   skills: {
     title: string
     languages: string
-    frameworks: string
+    backend: string
+    frontendMobile: string
     tools: string
   }
   projects: {
@@ -94,7 +84,6 @@ export interface Translations {
   contact: {
     title: string
     email: string
-    phone: string
     instagram: string
     location: string
     openToWork: string

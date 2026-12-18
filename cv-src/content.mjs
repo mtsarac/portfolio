@@ -11,7 +11,7 @@ export const content = {
   en: {
     lang: "en",
     name: "Muhammet Saraç",
-    title: "Computer Engineer",
+    title: "Junior Full-Stack Developer · .NET, React",
     pdfTitle: "Muhammet Saraç - CV",
     headings: {
       summary: "Summary",
@@ -20,9 +20,11 @@ export const content = {
       experience: "Experience",
       projects: "Projects",
       education: "Education",
+      languages: "Languages",
     },
     summary:
       "Computer engineering graduate (Pamukkale University, October 2026, GPA 3.34/4.00, honor student) building backend-heavy web applications with .NET, PostgreSQL and React. Built a multi-tenant backup platform and an offline-first mail client during a software internship. Seeking junior software developer roles.",
+    languages: ["English (C1)"],
     skills: [
       { heading: "Programming Languages", items: ["C#, Java, TypeScript", "SQL, HTML, CSS"] },
       {
@@ -57,15 +59,6 @@ export const content = {
           "Built offline-first IMAP/SMTP mail client: .NET 10 + PostgreSQL backend, Flutter app.",
           "Small contribution to E-Mutabakat reconciliation web app: backend fixes, accessible UI.",
           "References available on request.",
-        ],
-      },
-      {
-        org: "TNC Group / Social Office",
-        role: "IT Intern",
-        date: "2026",
-        bullets: [
-          "Built Python CLI app with JSON storage.",
-          "Delivered Excel dashboard, AutoCAD drawing and Blender 3D room.",
         ],
       },
     ],
@@ -113,7 +106,7 @@ export const content = {
   tr: {
     lang: "tr",
     name: "Muhammet Saraç",
-    title: "Bilgisayar Mühendisi",
+    title: "Junior Full-Stack Geliştirici · .NET, React",
     pdfTitle: "Muhammet Saraç - CV",
     headings: {
       summary: "Özet",
@@ -122,9 +115,11 @@ export const content = {
       experience: "Deneyim",
       projects: "Projeler",
       education: "Eğitim",
+      languages: "Diller",
     },
     summary:
-      "Bilgisayar mühendisliği mezunu (Pamukkale Üniversitesi, Ekim 2026, 3.34/4.00 not ortalaması, onur öğrencisi). .NET, PostgreSQL ve React ile backend ağırlıklı web uygulamaları geliştiriyorum. Yazılım stajında çok kiracılı bir yedekleme platformu ve çevrimdışı öncelikli bir mail istemcisi geliştirdim. Junior yazılım geliştirici pozisyonları arıyorum.",
+      "Bilgisayar mühendisliği mezunu (Pamukkale Üniversitesi, Ekim 2026, 3.34/4.00 not ortalaması, onur öğrencisi). .NET, PostgreSQL ve React ile backend ağırlıklı web uygulamaları geliştiriyorum. Yazılım stajında çok kiracılı bir yedekleme platformu ve çevrimdışı öncelikli bir mail istemcisi geliştirdim. Ürüne gerçek katkı vereceğim junior full-stack pozisyonları arıyorum.",
+    languages: ["İngilizce (C1)"],
     skills: [
       { heading: "Programlama Dilleri", items: ["C#, Java, TypeScript", "SQL, HTML, CSS"] },
       {
@@ -159,15 +154,6 @@ export const content = {
           "Çevrimdışı öncelikli IMAP/SMTP mail istemcisi: .NET 10 + PostgreSQL backend, Flutter uygulaması.",
           "E-Mutabakat web uygulamasına küçük katkı: backend düzeltmeleri, erişilebilir arayüz.",
           "Referans istenirse paylaşılır.",
-        ],
-      },
-      {
-        org: "TNC Group / Social Office",
-        role: "BT Stajyeri",
-        date: "2026",
-        bullets: [
-          "JSON tabanlı Python CLI uygulaması geliştirdim.",
-          "Excel dashboard, AutoCAD çizim ve Blender 3D oda teslim ettim.",
         ],
       },
     ],

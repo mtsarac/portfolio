@@ -47,10 +47,10 @@ function AppContent() {
       <div className="relative">
         <Layout>
           <HeroSection />
-          <AboutSection />
-          <ExperienceSection />
           <ProjectsSection />
+          <ExperienceSection />
           <SkillsSection />
+          <AboutSection />
           <ContactSection />
         </Layout>
       </div>

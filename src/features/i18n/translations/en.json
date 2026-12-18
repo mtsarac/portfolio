@@ -12,15 +12,19 @@
     "documents": "Documents",
     "certificate": "Certificate",
     "referenceLetter": "Reference Letter",
-    "view": "View",
-    "download": "Download",
-    "viewDownload": "View / Download",
+    "more": "More",
+    "less": "Less",
     "adm": {
       "company": "ADM Elektrik Dağıtım",
       "department": "Information Technologies / Digital Business Applications",
       "period": "July 2026 - August 2026",
       "location": "Denizli, Türkiye",
       "description": "Worked on business analysis, database design, web prototyping, and enterprise IT processes within the Digital Business Applications unit. Designed and built a PostgreSQL database for IT inventory and asset assignment, completed a customer request management case study with a React prototype, and gained hands-on exposure to enterprise workflows involving SAP, Jira, Solution Manager, Qlik, SCADA, and OSOS. References available on request.",
+      "results": [
+        "Designed a PostgreSQL inventory and asset assignment database",
+        "Completed a customer request case study with a React prototype",
+        "Observed SAP, Jira and Qlik enterprise workflows"
+      ],
       "highlights": {
         "inventory": {
           "title": "IT Inventory, Stock and Asset Assignment System",
@@ -46,6 +50,11 @@
       "period": "September 2026 - October 2026",
       "location": "Denizli, Türkiye",
       "description": "Built a multi-tenant backup platform for files, PostgreSQL and SQL Server and an offline-first mail client, and made a small contribution to a company web app. Work covered backend services, databases, CI, and React and Flutter clients. References available on request.",
+      "results": [
+        "Built a multi-tenant backup platform for files, PostgreSQL and SQL Server",
+        "Built an offline-first IMAP/SMTP mail client",
+        "Contributed to the E-Mutabakat reconciliation web app"
+      ],
       "highlights": {
         "backup": {
           "title": "Backup Platform for Files, PostgreSQL and SQL Server",
@@ -60,37 +69,14 @@
           "desc": "Contributed to the company's account reconciliation web app with backend fixes for tenant boundaries, transactions and logging, configuration cleanup, and an accessible, high-contrast UI refresh."
         }
       }
-    },
-    "tnc": {
-      "company": "TNC Group / Social Office",
-      "program": "Information Technologies Internship Program",
-      "period": "Term 23 - 2026",
-      "description": "Completed the Information Technologies Internship Program organized by Social Office, covering Python, Excel, AutoCAD, and Blender. Delivered a Python CLI application, an Excel analysis and dashboard project, an AutoCAD technical drawing, and an isometric 3D room project in Blender.",
-      "highlights": {
-        "python": {
-          "title": "Python - CLI To-Do Application",
-          "desc": "Built a menu-driven CLI application with JSON persistence, file I/O, CRUD operations, and input validation."
-        },
-        "excel": {
-          "title": "Excel - Analysis and Dashboard",
-          "desc": "Analyzed approximately 2890 rows with analysis sheets, PivotTable, slicers, charts, dashboard, conditional formulas, and a macro-enabled workbook."
-        },
-        "autocad": {
-          "title": "AutoCAD - Technical Room Plan",
-          "desc": "Created a furnished room plan using layers, blocks, dimensioning, hatch, and technical drawing standards with PDF plot output."
-        },
-        "blender": {
-          "title": "Blender - Isometric 3D Room",
-          "desc": "Modeled an isometric room with modifiers, materials, lighting, camera setup, rendering, and HDRI."
-        }
-      }
     }
   },
   "hero": {
     "title": "Muhammet Saraç",
-    "subtitle": "Computer Engineer",
+    "subtitle": "Junior Full-Stack Developer · .NET, React",
     "cv": "Download CV",
-    "description": "Computer engineering graduate in Denizli. I build backend-heavy web apps with .NET, PostgreSQL and React, and run my own homelab to see how things hold up in production."
+    "description": "Built a multi-tenant backup platform.",
+    "status": "Open to work · Denizli or remote · available now · English C1"
   },
   "about": {
     "title": "About Me",
@@ -110,9 +96,10 @@
   },
   "skills": {
     "title": "Skills",
-    "languages": "Programming Languages",
-    "frameworks": "Frameworks & Technologies",
-    "tools": "Tools & Software"
+    "languages": "Languages",
+    "backend": "Backend",
+    "frontendMobile": "Frontend and Mobile",
+    "tools": "Tools"
   },
   "projects": {
     "title": "Projects",
@@ -124,14 +111,13 @@
       "cta": "Request details"
     },
     "backup": {
-      "label": "Internship Project",
       "name": "Backup Platform",
       "desc": "A multi-tenant backup platform for files, PostgreSQL and SQL Server, with Windows and Linux agents. ASP.NET Core backend with Quartz.NET scheduling and PostgreSQL, agents that poll for work and back up to local, central, SFTP, or Google Drive targets, SignalR availability hints, and a React interface for jobs, runs, and restores.",
+      "metrics": ["1,641 commits", "5,000+ tests", "10 ADRs"],
       "destination": "Open source, built during my internship",
       "cta": "View on GitHub"
     },
     "kaydetmail": {
-      "label": "Internship Project",
       "name": "Kaydetmail",
       "desc": "An offline-first, multi-account IMAP/SMTP mail client. A .NET 10 backend with PostgreSQL syncs mail, applies changes on the mail server first and sends push notifications, paired with a Flutter app that has a local cache, search, labels, snooze, and queued offline actions.",
       "destination": "Open source, built during my internship",
@@ -145,7 +131,7 @@
       "cta": "Request details"
     },
     "wanetra": {
-      "label": "Open Source",
+      "label": "Source on GitHub",
       "name": "Wanetra",
       "desc": "A self-hosted internet and WAN health monitoring app for homelabs. ASP.NET Core backend with SQLite and EF Core, a React/TypeScript frontend, LibreSpeed-compatible tests, and Prometheus metrics, packaged as a single Docker container.",
       "destination": "Open source, actively developed, latest release v0.4.3",
@@ -155,7 +141,6 @@
   "contact": {
     "title": "Contact",
     "email": "Email",
-    "phone": "Phone",
     "instagram": "Instagram",
     "location": "Merkezefendi / Denizli",
     "openToWork": "Open to work",
