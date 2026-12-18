@@ -1,4 +1,4 @@
-export type ExperienceDocumentType = 'certificate' | 'reference' | 'other'
+export type ExperienceDocumentType = 'certificate' | 'other'
 
 export interface ExperienceDocument {
   type: ExperienceDocumentType
@@ -16,7 +16,6 @@ export interface InternshipExperience {
   id: string
   companyKey: string
   departmentKey?: string
-  programKey?: string
   periodKey: string
   locationKey?: string
   descriptionKey: string

@@ -7,7 +7,6 @@ export type ProjectId = 'thesis' | 'homelab' | 'wanetra' | 'backup' | 'kaydetmai
 
 export interface ProjectEntry {
   projectId: ProjectId
-  /** Translation namespace under `projects.` */
   i18nKey: string
   labelKey?: string
   stack: ProjectStackItem[]

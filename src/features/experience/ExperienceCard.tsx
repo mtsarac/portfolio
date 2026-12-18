@@ -26,7 +26,6 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
 
   return (
     <SpotlightCard className="rounded-lg border-neutral-200 bg-white p-6 shadow-sm md:p-7 dark:border-neutral-800 dark:bg-neutral-900/50">
-      {/* Header */}
       <div className="mb-4">
         <h3 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
           {t(experience.companyKey)}
@@ -34,11 +33,6 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
         {experience.departmentKey && (
           <p className="mt-1 text-sm text-slate-600 dark:text-neutral-400">
             {t(experience.departmentKey)}
-          </p>
-        )}
-        {experience.programKey && (
-          <p className="mt-1 text-sm text-slate-600 dark:text-neutral-400">
-            {t(experience.programKey)}
           </p>
         )}
         <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-neutral-500">
@@ -82,7 +76,6 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
         </p>
       )}
 
-      {/* Highlights */}
       <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         {experience.highlights.map((item) => (
           <div
@@ -111,7 +104,6 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
         ))}
       </div>
 
-      {/* Documents - data-driven, visually secondary */}
       {hasDocuments && (
         <div className="mt-6 border-t border-slate-200 pt-4 dark:border-neutral-800">
           <h4 className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-neutral-500">

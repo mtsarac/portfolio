@@ -36,6 +36,9 @@ for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport)
     await page.goto('/')
 
+    const sectionIds = await page.locator('main section[id]').evaluateAll((sections) => sections.map((section) => section.id))
+    expect(sectionIds).toEqual(SECTION_IDS)
+
     for (const id of SECTION_IDS) {
       const section = page.locator(`#${id}`)
       await section.scrollIntoViewIfNeeded()

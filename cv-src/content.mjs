@@ -111,7 +111,7 @@ export const content = {
       languages: "Diller",
     },
     summary:
-      "Bilgisayar mühendisliği mezunu (Pamukkale Üniversitesi, Ekim 2026, 3.34/4.00 not ortalaması, onur öğrencisi). .NET, PostgreSQL ve React ile backend ağırlıklı web uygulamaları geliştiriyorum. Yazılım stajında çok kiracılı bir yedekleme platformu ve çevrimdışı öncelikli bir mail istemcisi geliştirdim. Ürüne gerçek katkı vereceğim junior full-stack pozisyonları arıyorum.",
+      "Bilgisayar mühendisliği mezunu (Pamukkale Üniversitesi, Ekim 2026, 3.34/4.00 not ortalaması, onur öğrencisi). .NET, PostgreSQL ve React ile backend ağırlıklı web uygulamaları geliştiriyorum. Yazılım stajında çok kiracılı (multi-tenant) bir yedekleme platformu ve çevrimdışı öncelikli bir mail istemcisi geliştirdim. Ürüne gerçek katkı vereceğim junior full-stack pozisyonları arıyorum.",
     languages: ["İngilizce (C1)"],
     skills: [
       { heading: "Diller", items: ["C#, TypeScript, SQL, HTML, CSS"] },
@@ -136,7 +136,7 @@ export const content = {
         role: "Yazılım Stajyeri, Denizli",
         date: "Eyl – Eki 2026",
         bullets: [
-          "Dosya, PostgreSQL ve SQL Server için yedekleme platformu: çok kiracılı ASP.NET Core API, Windows ve Linux agent'ları, React arayüzü.",
+          "Dosya, PostgreSQL ve SQL Server için yedekleme platformu: çok kiracılı (multi-tenant) ASP.NET Core API, Windows ve Linux agent'ları, React arayüzü.",
           "Çevrimdışı öncelikli IMAP/SMTP mail istemcisi: .NET 10 + PostgreSQL backend, Flutter uygulaması.",
           "E-Mutabakat web uygulamasına küçük katkı: backend düzeltmeleri, erişilebilir arayüz.",
           "Referans istenirse paylaşılır.",
@@ -150,7 +150,7 @@ export const content = {
       },
       {
         name: "Backup Platform",
-        desc: "Dosya, PostgreSQL ve SQL Server için çok kiracılı yedekleme, Windows ve Linux agent'ları. Açık kaynak:",
+        desc: "Dosya, PostgreSQL ve SQL Server için çok kiracılı (multi-tenant) yedekleme, Windows ve Linux agent'ları. Açık kaynak:",
         link: { text: "backup-platform", url: "https://github.com/mtsarac/backup-platform" },
       },
       {

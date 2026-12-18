@@ -11,7 +11,6 @@
     "intro": "Internship experiences spanning backend and mobile development, business analysis, database design, and enterprise IT workflows.",
     "documents": "Documents",
     "certificate": "Certificate",
-    "referenceLetter": "Reference Letter",
     "more": "More",
     "less": "Less",
     "adm": {
@@ -140,7 +139,6 @@
   },
   "contact": {
     "title": "Contact",
-    "email": "Email",
     "instagram": "Instagram",
     "location": "Merkezefendi / Denizli",
     "openToWork": "Open to work",

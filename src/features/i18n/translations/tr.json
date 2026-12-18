@@ -11,7 +11,6 @@
     "intro": "Staj süreçlerimde backend ve mobil uygulama geliştirme, iş analizi, veri tabanı tasarımı ve kurumsal BT süreçlerinde uygulamalı deneyim kazandım.",
     "documents": "Belgeler",
     "certificate": "Sertifika",
-    "referenceLetter": "Referans Mektubu",
     "more": "Daha fazla",
     "less": "Daha az",
     "adm": {
@@ -51,14 +50,14 @@
       "location": "Denizli, Türkiye",
       "description": "Dosya, PostgreSQL ve SQL Server için çok kiracılı (multi-tenant) bir yedekleme platformu ve çevrimdışı öncelikli bir mail istemcisi geliştirdim, firmanın bir web uygulamasına küçük katkı yaptım. Çalışmalar backend servisleri, veri tabanı, CI ile React ve Flutter istemcilerini kapsadı. Referans istenirse paylaşılabilir.",
       "results": [
-        "Dosya, PostgreSQL ve SQL Server için çok kiracılı bir yedekleme platformu geliştirdim",
+        "Dosya, PostgreSQL ve SQL Server için çok kiracılı (multi-tenant) bir yedekleme platformu geliştirdim",
         "Çevrimdışı öncelikli bir IMAP/SMTP mail istemcisi geliştirdim",
-        "E-Mutabakat mutabakat web uygulamasına katkı yaptım"
+        "E-Mutabakat web uygulamasına katkı yaptım"
       ],
       "highlights": {
         "backup": {
           "title": "Dosya, PostgreSQL ve SQL Server için Backup Platform",
-          "desc": "Dosya, PostgreSQL ve SQL Server için merkezi, çok kiracılı bir yedekleme platformu geliştirdim: Quartz.NET zamanlamalı ASP.NET Core backend ve durumu PostgreSQL'de tutan yapı, backend'den düzenli olarak iş çeken Windows ve Linux agent'ı, yerel, merkezi, SFTP veya Google Drive hedeflerine replika saklama, görevler, çalıştırmalar ve geri yüklemeler için React arayüzü. CI ve Docker paketlemeyi kurdum."
+          "desc": "Dosya, PostgreSQL ve SQL Server için merkezi, çok kiracılı (multi-tenant) bir yedekleme platformu geliştirdim: Quartz.NET zamanlamalı ASP.NET Core backend ve durumu PostgreSQL'de tutan yapı, backend'den düzenli olarak iş çeken Windows ve Linux agent'ı, yerel, merkezi, SFTP veya Google Drive hedeflerine replika saklama, görevler, çalıştırmalar ve geri yüklemeler için React arayüzü. CI ve Docker paketlemeyi kurdum."
         },
         "kaydetmail": {
           "title": "Kaydetmail Mail İstemcisi",
@@ -112,7 +111,7 @@
     },
     "backup": {
       "name": "Backup Platform",
-      "desc": "Dosya, PostgreSQL ve SQL Server için Windows ve Linux agent'lı, çok kiracılı yedekleme platformu. Quartz.NET zamanlamalı ve PostgreSQL destekli ASP.NET Core backend, backend'den düzenli olarak iş çeken ve yedekleri yerel, merkezi, SFTP veya Google Drive hedeflerine alan agent'lar, SignalR ile erişilebilirlik ipuçları ve görevler, çalıştırmalar ile geri yüklemeler için React arayüzü.",
+      "desc": "Dosya, PostgreSQL ve SQL Server için Windows ve Linux agent'lı, çok kiracılı (multi-tenant) yedekleme platformu. Quartz.NET zamanlamalı ve PostgreSQL destekli ASP.NET Core backend, backend'den düzenli olarak iş çeken ve yedekleri yerel, merkezi, SFTP veya Google Drive hedeflerine alan agent'lar, SignalR ile erişilebilirlik ipuçları ve görevler, çalıştırmalar ile geri yüklemeler için React arayüzü.",
       "metrics": ["1.641 commit", "5.000+ test", "10 ADR"],
       "destination": "Açık kaynak, stajım sırasında geliştirildi",
       "cta": "GitHub'da görüntüle"
@@ -140,7 +139,6 @@
   },
   "contact": {
     "title": "İletişim",
-    "email": "E-posta",
     "instagram": "Instagram",
     "location": "Merkezefendi / Denizli",
     "openToWork": "İş arayışına açık",

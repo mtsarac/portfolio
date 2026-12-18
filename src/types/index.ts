@@ -16,7 +16,6 @@ export interface Translations {
     intro: string
     documents: string
     certificate: string
-    referenceLetter: string
     more: string
     less: string
     adm: {
@@ -31,6 +30,19 @@ export interface Translations {
         crm: { title: string; desc: string }
         enterprise: { title: string; desc: string }
         massguard: { title: string; desc: string }
+      }
+    }
+    flap: {
+      company: string
+      department: string
+      period: string
+      location: string
+      description: string
+      results: string[]
+      highlights: {
+        backup: { title: string; desc: string }
+        kaydetmail: { title: string; desc: string }
+        emutabakat: { title: string; desc: string }
       }
     }
   }
@@ -80,10 +92,29 @@ export interface Translations {
       destination: string
       cta: string
     }
+    backup: {
+      name: string
+      desc: string
+      metrics: string[]
+      destination: string
+      cta: string
+    }
+    kaydetmail: {
+      name: string
+      desc: string
+      destination: string
+      cta: string
+    }
+    wanetra: {
+      label: string
+      name: string
+      desc: string
+      destination: string
+      cta: string
+    }
   }
   contact: {
     title: string
-    email: string
     instagram: string
     location: string
     openToWork: string
