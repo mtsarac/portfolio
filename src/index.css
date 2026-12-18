@@ -52,3 +52,13 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+}

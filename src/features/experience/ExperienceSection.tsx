@@ -1,6 +1,5 @@
 import { useI18n } from '../../hooks/useI18n'
 import { Section } from '../../components/Section'
-import AnimatedContent from '../../components/AnimatedContent'
 import { ExperienceCard } from './ExperienceCard'
 import { experiences } from './experienceData'
 
@@ -14,16 +13,8 @@ export function ExperienceSection() {
           {t('experience.intro')}
         </p>
         <div className="space-y-6">
-          {experiences.map((exp, idx) => (
-            <AnimatedContent
-              key={exp.id}
-              distance={30}
-              duration={0.6}
-              threshold={0.12}
-              delay={idx * 0.08}
-            >
-              <ExperienceCard experience={exp} />
-            </AnimatedContent>
+          {experiences.map((exp) => (
+            <ExperienceCard key={exp.id} experience={exp} />
           ))}
         </div>
       </div>

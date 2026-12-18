@@ -17,32 +17,40 @@ function effectiveOpacity(locator: Locator): Promise<number> {
   })
 }
 
-async function expectContentVisible(section: Locator): Promise<void> {
-  const heading = section.locator('h1, h2').first()
-  const firstItem = section.locator('h3, p, li, a').first()
+async function expectVisibleWithOpacity(locator: Locator): Promise<void> {
+  await expect(locator).toBeVisible()
+  await expect.poll(() => effectiveOpacity(locator)).toBeGreaterThan(0.99)
+}
 
-  await expect(heading).toBeVisible()
-  await expect(firstItem).toBeVisible()
-  await expect.poll(() => effectiveOpacity(heading)).toBeGreaterThan(0.99)
-  await expect.poll(() => effectiveOpacity(firstItem)).toBeGreaterThan(0.99)
+async function expectSectionContent(section: Locator): Promise<void> {
+  await expectVisibleWithOpacity(section.locator('h1, h2').first())
+  await expectVisibleWithOpacity(section.locator('h3, p, li, a').first())
+
+  for (const cardTitle of await section.locator('h3').all()) {
+    await expectVisibleWithOpacity(cardTitle)
+  }
 }
 
 for (const viewport of VIEWPORTS) {
-  test(`every section heading and first item stay visible at ${viewport.width}px`, async ({ page }) => {
+  test(`every section heading, card and first item stay visible at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport)
     await page.goto('/')
 
     for (const id of SECTION_IDS) {
       const section = page.locator(`#${id}`)
       await section.scrollIntoViewIfNeeded()
-      await expectContentVisible(section)
+      await expectSectionContent(section)
     }
 
     await page.evaluate(() => window.scrollTo(0, 0))
 
     for (const id of SECTION_IDS) {
-      const heading = page.locator(`#${id}`).locator('h1, h2').first()
-      await expect.poll(() => effectiveOpacity(heading)).toBeGreaterThan(0.99)
+      await expectSectionContent(page.locator(`#${id}`))
     }
   })
 }
+
+test('a malformed URL hash does not crash the page', async ({ page }) => {
+  await page.goto('/#%')
+  await expect(page.locator('#hero h1')).toBeVisible()
+})

@@ -23,8 +23,16 @@ function AppContent() {
   useEngagementTime(logger)
 
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1))
-    if (!id) return
+    const hash = window.location.hash.slice(1)
+    if (!hash) return
+
+    let id: string
+    try {
+      id = decodeURIComponent(hash)
+    } catch {
+      return
+    }
+
     document.getElementById(id)?.scrollIntoView()
   }, [])
 

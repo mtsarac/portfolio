@@ -41,10 +41,7 @@ export function Navbar() {
     return () => observer.disconnect()
   }, [])
 
-  const close = () => {
-    setMenuOpen(false)
-    menuToggleRef.current?.focus()
-  }
+  const close = () => setMenuOpen(false)
 
   useEffect(() => {
     if (!menuOpen) return
