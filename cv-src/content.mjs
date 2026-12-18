@@ -26,17 +26,10 @@ export const content = {
       "Computer engineering graduate (Pamukkale University, October 2026, GPA 3.34/4.00, honor student) building backend-heavy web applications with .NET, PostgreSQL and React. Built a multi-tenant backup platform and an offline-first mail client during a software internship. Seeking junior software developer roles.",
     languages: ["English (C1)"],
     skills: [
-      { heading: "Programming Languages", items: ["C#, Java, TypeScript", "SQL, HTML, CSS"] },
-      {
-        heading: "Frameworks & Technologies",
-        items: [
-          "Frontend: React, Next.js",
-          "Mobile: React Native, Flutter, Expo",
-          "Backend: .NET, .NET Web API, NestJS, REST API",
-          "Databases: PostgreSQL, MS SQL Server",
-        ],
-      },
-      { heading: "Tools & Software", items: ["Git/GitHub, Docker, Linux"] },
+      { heading: "Languages", items: ["C#, TypeScript, SQL, HTML, CSS"] },
+      { heading: "Backend", items: [".NET (ASP.NET Core), PostgreSQL, SQL Server"] },
+      { heading: "Frontend and Mobile", items: ["React, React Native, Flutter"] },
+      { heading: "Tools", items: ["Docker, Git, Linux"] },
     ],
     experience: [
       {
@@ -121,17 +114,10 @@ export const content = {
       "Bilgisayar mühendisliği mezunu (Pamukkale Üniversitesi, Ekim 2026, 3.34/4.00 not ortalaması, onur öğrencisi). .NET, PostgreSQL ve React ile backend ağırlıklı web uygulamaları geliştiriyorum. Yazılım stajında çok kiracılı bir yedekleme platformu ve çevrimdışı öncelikli bir mail istemcisi geliştirdim. Ürüne gerçek katkı vereceğim junior full-stack pozisyonları arıyorum.",
     languages: ["İngilizce (C1)"],
     skills: [
-      { heading: "Programlama Dilleri", items: ["C#, Java, TypeScript", "SQL, HTML, CSS"] },
-      {
-        heading: "Framework ve Teknolojiler",
-        items: [
-          "Frontend: React, Next.js",
-          "Mobil: React Native, Flutter, Expo",
-          "Backend: .NET, .NET Web API, NestJS, REST API",
-          "Veritabanı: PostgreSQL, MS SQL Server",
-        ],
-      },
-      { heading: "Araçlar ve Yazılımlar", items: ["Git/GitHub, Docker, Linux"] },
+      { heading: "Diller", items: ["C#, TypeScript, SQL, HTML, CSS"] },
+      { heading: "Backend", items: [".NET (ASP.NET Core), PostgreSQL, SQL Server"] },
+      { heading: "Frontend ve Mobil", items: ["React, React Native, Flutter"] },
+      { heading: "Araçlar", items: ["Docker, Git, Linux"] },
     ],
     experience: [
       {
