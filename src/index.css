@@ -36,8 +36,7 @@ body {
     transition: transform 200ms ease-out;
   }
 
-  .hero-portrait:hover .hero-portrait-preview,
-  .hero-portrait-preview:focus-visible {
+  .hero-portrait:hover .hero-portrait-preview {
     transform: scale(1.4);
     transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1) 650ms;
   }
@@ -51,5 +50,15 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
   }
 }

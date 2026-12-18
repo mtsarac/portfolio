@@ -10,10 +10,10 @@ bun dev           # dev server
 bun run build     # type check + production build
 bun run lint      # oxlint
 bun run test      # vitest, invariants for translations and experience data
-bun run preview   # preview production build
+bun run test:e2e  # playwright smoke test at desktop and mobile widths
 ```
 
-Tests: Vitest, `src/**/*.test.ts`. `bun run build` is the type check (test files are type-checked via `tsconfig.node.json`).
+Tests: Vitest, `src/**/*.test.ts`, and Playwright, `e2e/**/*.spec.ts`. `bun run build` is the type check (test and e2e files are type-checked via `tsconfig.node.json`).
 
 ## Layout
 
@@ -73,7 +73,7 @@ Deploy config (Dockerfile, nginx, compose files) lives at the repo root.
 
 - Tailwind runs through its Vite plugin: no PostCSS config, no `tailwind.config.js`. Dark variant is a custom `@custom-variant` in `index.css`; every surface needs light defaults plus `dark:` overrides.
 - `import.meta.env` only exposes `VITE_`-prefixed variables.
-- `Section` already wraps its children in `AnimatedContent`; extra `AnimatedContent` inside a section (e.g. per card) is intentional.
+- `Section` renders its children directly. Never wrap a whole section in `AnimatedContent`; keep any reveal off or on small elements only.
 - Motion must respect `prefers-reduced-motion`: a global rule in `index.css` covers CSS, `AnimatedContent` and `ClickSpark` handle JS.
 - `AnimatedContent` is visible by default and hidden in a layout effect, so content stays visible without JS.
 - Decorative tag lists use `<ul role="list">`; decorative icons use `aria-hidden`.

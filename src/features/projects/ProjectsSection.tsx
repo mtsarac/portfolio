@@ -57,7 +57,7 @@ function ProjectCard({
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-xs text-neutral-500">
+      <p className="mt-4 text-xs text-neutral-500 dark:text-neutral-400">
         {destination}
       </p>
       <a

@@ -15,6 +15,15 @@ export function useEngagementTime(logger: LoggingService): void {
   const lastTick = useRef<number | null>(null)
 
   useEffect(() => {
+    const recordMilestones = () => {
+      for (const seconds of MILESTONES) {
+        if (elapsed.current >= seconds && !fired.current.has(seconds)) {
+          fired.current.add(seconds)
+          logger.logEvent('engagement_time', { seconds })
+        }
+      }
+    }
+
     const tick = () => {
       const current = now()
       const previous = lastTick.current ?? current
@@ -22,12 +31,7 @@ export function useEngagementTime(logger: LoggingService): void {
       lastTick.current = current
       elapsed.current += deltaSec
 
-      for (const seconds of MILESTONES) {
-        if (elapsed.current >= seconds && !fired.current.has(seconds)) {
-          fired.current.add(seconds)
-          logger.logEvent('engagement_time', { seconds })
-        }
-      }
+      recordMilestones()
 
       if (fired.current.size === MILESTONES.length) {
         if (intervalId.current !== null) {
@@ -50,12 +54,7 @@ export function useEngagementTime(logger: LoggingService): void {
         if (previous !== null) {
           const deltaSec = (current - previous) / 1000
           elapsed.current += deltaSec
-          for (const seconds of MILESTONES) {
-            if (elapsed.current >= seconds && !fired.current.has(seconds)) {
-              fired.current.add(seconds)
-              logger.logEvent('engagement_time', { seconds })
-            }
-          }
+          recordMilestones()
         }
         clearInterval(intervalId.current)
         intervalId.current = null

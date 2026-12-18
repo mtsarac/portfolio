@@ -37,6 +37,10 @@ IMPROVEMENTS*.md
 
 # Playwright test artifacts
 .playwright-mcp/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
 
 # Lighthouse reports
 reports/

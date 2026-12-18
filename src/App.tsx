@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { I18nProvider } from './features/i18n/I18nProvider'
 import { ThemeProvider } from './features/theme/ThemeProvider'
 import { LoggingProvider } from './features/logging/LoggingProvider'
@@ -20,6 +21,20 @@ function AppContent() {
 
   useScrollDepth(logger)
   useEngagementTime(logger)
+
+  useEffect(() => {
+    const hash = window.location.hash.slice(1)
+    if (!hash) return
+
+    let id: string
+    try {
+      id = decodeURIComponent(hash)
+    } catch {
+      return
+    }
+
+    document.getElementById(id)?.scrollIntoView()
+  }, [])
 
   return (
     <ClickSpark

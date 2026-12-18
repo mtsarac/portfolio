@@ -5,14 +5,14 @@ Reusable visual and layout components used across feature sections. Read the fil
 ## Conventions
 
 - Named exports, except effect components that already default-export (match the neighbouring file).
-- `Section` wraps children in `AnimatedContent`; nested `AnimatedContent` inside a section is intentional.
+- `Section` renders children directly; do not add a section-wide reveal. `AnimatedContent` is for small elements only.
 - `SpotlightCard` has a default padding/radius; callers override via `className`. Tailwind utility order matters.
 - Effects must honour `prefers-reduced-motion` and avoid React state for per-frame values.
 
 ## Where to look
 
 - New shared effect → here
-- Section reveal animation → `AnimatedContent.tsx`, `Section.tsx`
+- Reveal animation (small elements only) → `AnimatedContent.tsx`
 - Nav items / active-section behavior → `Navbar.tsx`
 - Page chrome → `Layout.tsx`
 
