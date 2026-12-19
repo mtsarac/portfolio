@@ -103,7 +103,7 @@ h2 { font-size: 9pt; letter-spacing: 0.2em; text-transform: uppercase; color: #4
 li { padding-left: 4mm; position: relative; }
 li::before { content: "•"; position: absolute; left: 0.5mm; }
 .proj { margin-bottom: 1.2mm; }
-.proj a { color: #0b4fa8; text-decoration: underline; }
+.proj a { color: #0b4fa8; text-decoration: underline; white-space: nowrap; }
 .skills p { margin-bottom: 0.4mm; }
 `,
     `<h1>${esc(c.name)}</h1>

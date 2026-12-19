@@ -62,17 +62,17 @@ export const content = {
       },
       {
         name: "Backup Platform",
-        desc: "Multi-tenant backup for files, PostgreSQL and SQL Server with Windows and Linux agents. Open source:",
+        desc: "Multi-tenant backup for files, PostgreSQL and SQL Server with Windows and Linux agents. Source on GitHub:",
         link: { text: "backup-platform", url: "https://github.com/mtsarac/backup-platform" },
       },
       {
         name: "Kaydetmail",
-        desc: "Offline-first IMAP/SMTP client: .NET 10 + PostgreSQL backend, Flutter app. Open source:",
+        desc: "Offline-first IMAP/SMTP client: .NET 10 + PostgreSQL backend, Flutter app. Source on GitHub:",
         link: { text: "kaydetmail-mono", url: "https://github.com/mtsarac/kaydetmail-mono" },
       },
       {
         name: "Wanetra",
-        desc: "Self-hosted internet and WAN health monitor: ASP.NET Core, React, SQLite, Docker. Open source:",
+        desc: "Self-hosted internet and WAN health monitor: ASP.NET Core, React, SQLite, Docker. Source on GitHub:",
         link: { text: "Wanetra", url: "https://github.com/mtsarac/Wanetra" },
       },
     ],
@@ -150,17 +150,17 @@ export const content = {
       },
       {
         name: "Backup Platform",
-        desc: "Dosya, PostgreSQL ve SQL Server için çok kiracılı (multi-tenant) yedekleme, Windows ve Linux agent'ları. Açık kaynak:",
+        desc: "Dosya, PostgreSQL ve SQL Server için çok kiracılı (multi-tenant) yedekleme, Windows ve Linux agent'ları. GitHub'da kaynak kodu:",
         link: { text: "backup-platform", url: "https://github.com/mtsarac/backup-platform" },
       },
       {
         name: "Kaydetmail",
-        desc: "Çevrimdışı öncelikli IMAP/SMTP istemcisi: .NET 10 + PostgreSQL backend, Flutter uygulaması. Açık kaynak:",
+        desc: "Çevrimdışı öncelikli IMAP/SMTP istemcisi: .NET 10 + PostgreSQL backend, Flutter uygulaması. GitHub'da kaynak kodu:",
         link: { text: "kaydetmail-mono", url: "https://github.com/mtsarac/kaydetmail-mono" },
       },
       {
         name: "Wanetra",
-        desc: "Kendi sunucunda çalışan internet ve WAN sağlığı izleyicisi: ASP.NET Core, React, SQLite, Docker. Açık kaynak:",
+        desc: "Kendi sunucunda çalışan internet ve WAN sağlığı izleyicisi: ASP.NET Core, React, SQLite, Docker. GitHub'da kaynak kodu:",
         link: { text: "Wanetra", url: "https://github.com/mtsarac/Wanetra" },
       },
     ],
