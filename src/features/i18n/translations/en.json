@@ -102,6 +102,7 @@
   },
   "projects": {
     "title": "Projects",
+    "caseStudy": "Read the case study",
     "thesis": {
       "label": "Thesis Project",
       "name": "Adrenal Anomaly Detection System",

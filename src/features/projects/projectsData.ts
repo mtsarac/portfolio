@@ -12,6 +12,7 @@ export interface ProjectEntry {
   stack: ProjectStackItem[]
   href?: string
   external?: boolean
+  caseStudyHref?: string
 }
 
 export const projects: ProjectEntry[] = [
@@ -29,6 +30,7 @@ export const projects: ProjectEntry[] = [
     ],
     href: 'https://github.com/mtsarac/backup-platform',
     external: true,
+    caseStudyHref: '#/case-study/backup-platform',
   },
   {
     projectId: 'kaydetmail',

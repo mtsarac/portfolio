@@ -20,8 +20,8 @@ export function ContactSection() {
 
   return (
     <Section id="contact" title={t('contact.title')}>
-      <div className="max-w-md mx-auto text-center space-y-6">
-        <div className="flex items-center justify-center gap-2 -mt-6">
+      <div className="max-w-md space-y-6">
+        <div className="flex items-center justify-start gap-2">
           <span className="relative flex h-3 w-3">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
@@ -29,14 +29,14 @@ export function ContactSection() {
           <span className="text-sm font-medium text-emerald-700 dark:text-emerald-400">{t('contact.openToWork')}</span>
         </div>
 
-        <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-sm mx-auto">
+        <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-sm">
           {t('contact.intro')}
         </p>
         <p className="text-sm font-medium text-neutral-800 select-all dark:text-neutral-200">
           mtsarac03@gmail.com
         </p>
 
-        <div className="flex items-center justify-center gap-5 pt-2">
+        <div className="flex items-center justify-start gap-5 pt-2">
           {contactItems.map((item) => {
             const label = item.label.startsWith('contact.') ? t(item.label) : item.label
             return (

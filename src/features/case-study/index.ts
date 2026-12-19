@@ -1,0 +1,1 @@
+export { BackupPlatformCaseStudy } from './BackupPlatformCaseStudy'

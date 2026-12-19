@@ -102,6 +102,7 @@
   },
   "projects": {
     "title": "Projeler",
+    "caseStudy": "Vaka çalışmasını oku",
     "thesis": {
       "label": "Tez Projesi",
       "name": "Adrenal Anomali Tespit Sistemi",
