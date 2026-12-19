@@ -112,7 +112,7 @@
     "backup": {
       "name": "Backup Platform",
       "desc": "Dosya, PostgreSQL ve SQL Server için Windows ve Linux agent'lı, çok kiracılı (multi-tenant) yedekleme platformu. Quartz.NET zamanlamalı ve PostgreSQL destekli ASP.NET Core backend, backend'den düzenli olarak iş çeken ve yedekleri yerel, merkezi, SFTP veya Google Drive hedeflerine alan agent'lar, SignalR ile erişilebilirlik ipuçları ve görevler, çalıştırmalar ile geri yüklemeler için React arayüzü.",
-      "metrics": ["1.641 commit", "5.000+ test", "10 ADR"],
+      "metrics": ["1.641 commit", "10 ADR"],
       "destination": "Açık kaynak, stajım sırasında geliştirildi",
       "cta": "GitHub'da görüntüle"
     },

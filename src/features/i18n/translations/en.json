@@ -112,7 +112,7 @@
     "backup": {
       "name": "Backup Platform",
       "desc": "A multi-tenant backup platform for files, PostgreSQL and SQL Server, with Windows and Linux agents. ASP.NET Core backend with Quartz.NET scheduling and PostgreSQL, agents that poll for work and back up to local, central, SFTP, or Google Drive targets, SignalR availability hints, and a React interface for jobs, runs, and restores.",
-      "metrics": ["1,641 commits", "5,000+ tests", "10 ADRs"],
+      "metrics": ["1,641 commits", "10 ADRs"],
       "destination": "Open source, built during my internship",
       "cta": "View on GitHub"
     },
