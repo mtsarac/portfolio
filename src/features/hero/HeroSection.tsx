@@ -6,13 +6,13 @@ import { Terminal } from "./Terminal";
 
 function Portrait() {
   return (
-    <div className="hero-portrait relative h-40 w-40 shrink-0 lg:h-60 lg:w-60 xl:h-72 xl:w-72">
+    <div className="hero-portrait relative h-56 w-56 shrink-0 max-w-full lg:h-96 lg:w-96">
       <picture className="hero-portrait-preview block h-full w-full overflow-hidden rounded-full shadow-sm isolate">
-        <source srcSet="/myself-400w.webp 400w, /myself-800w.webp 800w" type="image/webp" sizes="(min-width: 1280px) 288px, (min-width: 1024px) 240px, 160px" />
+        <source srcSet="/myself-400w.webp 400w, /myself-800w.webp 800w" type="image/webp" sizes="(min-width: 1024px) 384px, 224px" />
         <img
           src="/myself-400w.jpg"
           srcSet="/myself-400w.jpg 400w, /myself-800w.jpg 800w"
-          sizes="(min-width: 1280px) 288px, (min-width: 1024px) 240px, 160px"
+          sizes="(min-width: 1024px) 384px, 224px"
           alt="Muhammet Saraç"
           width={400}
           height={400}
