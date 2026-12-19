@@ -31,7 +31,7 @@ export function ExperienceTimelineItem({ experience }: ExperienceTimelineItemPro
         <h3 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
           {t(experience.companyKey)}
         </h3>
-        <span className="font-mono text-xs text-slate-500 dark:text-neutral-500">
+        <span className="font-mono text-xs text-slate-500 dark:text-neutral-400">
           {t(experience.periodKey)}
         </span>
       </div>
@@ -41,7 +41,7 @@ export function ExperienceTimelineItem({ experience }: ExperienceTimelineItemPro
         </p>
       )}
       {experience.locationKey && (
-        <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-neutral-500">
+        <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-neutral-400">
           <FaLocationDot className="shrink-0" size={12} aria-hidden="true" />
           {t(experience.locationKey)}
         </p>
@@ -98,7 +98,7 @@ export function ExperienceTimelineItem({ experience }: ExperienceTimelineItemPro
 
       {experience.documents.length > 0 && (
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <h4 className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-neutral-500">
+          <h4 className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-neutral-400">
             <FaRegFileLines size={11} aria-hidden="true" />
             {t('experience.documents')}
           </h4>

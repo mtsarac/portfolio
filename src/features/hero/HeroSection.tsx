@@ -14,8 +14,8 @@ function Portrait() {
           srcSet="/myself-400w.jpg 400w, /myself-800w.jpg 800w"
           sizes="96px"
           alt="Muhammet Saraç"
-          width={1008}
-          height={1008}
+          width={400}
+          height={400}
           className="h-full w-full object-cover"
           fetchPriority="high"
         />

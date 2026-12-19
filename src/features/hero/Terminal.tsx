@@ -4,15 +4,14 @@ import { projects } from '../projects/projectsData'
 import { cvFiles } from './cvFiles'
 import { completeInput, runCommand, type TerminalContext } from './terminal'
 
-interface TerminalLine {
+interface TerminalEntry {
   id: number
-  kind: 'input' | 'output'
-  text: string
+  command: string
 }
 
 export function Terminal() {
   const { t, lang } = useI18n()
-  const [lines, setLines] = useState<TerminalLine[]>([])
+  const [entries, setEntries] = useState<TerminalEntry[]>([])
   const [input, setInput] = useState('')
   const [history, setHistory] = useState<string[]>([])
   const [historyIndex, setHistoryIndex] = useState<number | null>(null)
@@ -29,18 +28,13 @@ export function Terminal() {
   const execute = (raw: string) => {
     const command = raw.trim()
     if (!command) return
-    const result = runCommand(command, context)
-    setHistory((entries) => [...entries, command])
-    setHistoryIndex(null)
-    if (result.clear) {
-      setLines([])
-      return
+    if (runCommand(command, context).clear) {
+      setEntries([])
+    } else {
+      setEntries((current) => [...current, { id: nextId.current++, command }])
     }
-    const additions: TerminalLine[] = [
-      { id: nextId.current++, kind: 'input', text: command },
-      ...result.output.map((text) => ({ id: nextId.current++, kind: 'output' as const, text })),
-    ]
-    setLines((entries) => [...entries, ...additions])
+    setHistory((current) => [...current, command])
+    setHistoryIndex(null)
   }
 
   const executeRef = useRef(execute)
@@ -70,12 +64,18 @@ export function Terminal() {
 
   useEffect(() => {
     outputRef.current?.scrollTo({ top: outputRef.current.scrollHeight })
-  }, [lines])
+  }, [entries])
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Tab') {
+      const completed = completeInput(input)
+      if (completed === input) return
       event.preventDefault()
-      setInput(completeInput(input))
+      setInput(completed)
+      return
+    }
+    if (event.key === 'Escape') {
+      inputRef.current?.blur()
       return
     }
     if (event.key === 'ArrowUp') {
@@ -100,6 +100,14 @@ export function Terminal() {
     }
   }
 
+  const lines = entries.flatMap((entry) => {
+    const result = runCommand(entry.command, context)
+    return [
+      { key: `${entry.id}-input`, kind: 'input' as const, text: entry.command },
+      ...result.output.map((text, index) => ({ key: `${entry.id}-output-${index}`, kind: 'output' as const, text })),
+    ]
+  })
+
   return (
     <div
       role="region"
@@ -117,12 +125,13 @@ export function Terminal() {
         ref={outputRef}
         role="log"
         aria-live="polite"
-        aria-label={t('hero.title')}
-        className="h-44 space-y-1 overflow-y-auto px-3 py-3"
+        aria-label={t('terminal.output')}
+        tabIndex={0}
+        className="h-44 space-y-1 overflow-y-auto px-3 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand dark:focus-visible:outline-brand-light"
       >
         {lines.map((line) => (
           <div
-            key={line.id}
+            key={line.key}
             className={
               line.kind === 'input'
                 ? 'text-neutral-900 dark:text-neutral-100'
@@ -135,7 +144,7 @@ export function Terminal() {
       </div>
       <form onSubmit={(event) => { event.preventDefault(); execute(input); setInput('') }} className="flex items-center gap-2 border-t border-neutral-200 px-3 py-2 dark:border-neutral-700">
         <label htmlFor="terminal-input" className="sr-only">
-          Terminal command
+          {t('terminal.commandLabel')}
         </label>
         <span aria-hidden="true" className="text-brand dark:text-brand-light">
           $
@@ -146,8 +155,8 @@ export function Terminal() {
           value={input}
           onChange={(event) => setInput(event.target.value)}
           onKeyDown={handleKeyDown}
-          className="min-w-0 flex-1 bg-transparent text-neutral-900 outline-none placeholder:text-neutral-400 dark:text-neutral-100"
-          placeholder="type help"
+          className="min-w-0 flex-1 rounded-sm bg-transparent text-neutral-900 outline-none placeholder:text-neutral-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:text-neutral-100 dark:focus-visible:outline-brand-light"
+          placeholder={t('terminal.placeholder')}
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}

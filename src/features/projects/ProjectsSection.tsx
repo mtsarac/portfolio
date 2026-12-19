@@ -36,7 +36,7 @@ function ProjectCard({
   return (
     <SpotlightCard className={`rounded-lg border-neutral-200 bg-white p-6 shadow-sm dark:border-neutral-700 dark:bg-neutral-800 ${className}`}>
       {label && (
-        <span className="inline-block px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-500 border border-neutral-300 rounded mb-4 dark:border-neutral-600">
+        <span className="inline-block px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-500 border border-neutral-300 rounded mb-4 dark:border-neutral-600 dark:text-neutral-300">
           {label}
         </span>
       )}
@@ -50,7 +50,7 @@ function ProjectCard({
         {stack.map((tech) => (
           <li
             key={tech.name}
-            className="inline-flex items-center gap-1.5 px-3 py-1 font-mono text-xs font-medium text-neutral-700 bg-neutral-100 border border-neutral-200 rounded-md dark:text-neutral-300 dark:bg-neutral-700 dark:border-neutral-600"
+            className="inline-flex items-center gap-1.5 px-3 py-1 font-mono text-xs font-medium text-neutral-700 bg-neutral-100 border border-neutral-200 rounded-md dark:text-neutral-200 dark:bg-neutral-700 dark:border-neutral-600"
           >
             <span
               className="w-2 h-2 rounded-full shrink-0"
@@ -79,7 +79,7 @@ function ProjectCard({
           className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline dark:text-brand-light"
         >
           {external && <FaGithub size={14} />}
-          {cta} {"->"}
+          {cta} <span aria-hidden="true">-&gt;</span>
         </a>
         {caseStudyHref && (
           <a
@@ -93,7 +93,7 @@ function ProjectCard({
             }
             className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline dark:text-brand-light"
           >
-            {t('projects.caseStudy')} {"->"}
+            {t('projects.caseStudy')} <span aria-hidden="true">-&gt;</span>
           </a>
         )}
       </div>

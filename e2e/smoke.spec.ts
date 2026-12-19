@@ -57,3 +57,54 @@ test('a malformed URL hash does not crash the page', async ({ page }) => {
   await page.goto('/#%')
   await expect(page.locator('#hero h1')).toBeVisible()
 })
+
+test('opens the Backup Platform case study and returns to projects', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: /case study/i }).click()
+  await expect(page).toHaveURL(/#\/case-study\/backup-platform$/)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Backup Platform')
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  await page.getByRole('link', { name: 'Projects' }).first().click()
+  await expect(page.locator('#projects')).toBeVisible()
+})
+
+test('terminal Tab leaves the input when there is nothing to complete', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const input = page.getByLabel('Terminal command')
+
+  await input.focus()
+  await input.press('Tab')
+  await expect(input).not.toBeFocused()
+
+  await input.focus()
+  await input.press('Shift+Tab')
+  await expect(input).not.toBeFocused()
+
+  await input.focus()
+  await input.press('Escape')
+  await expect(input).not.toBeFocused()
+})
+
+test('terminal output follows the language toggle', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const input = page.locator('#terminal-input')
+  const log = page.getByRole('log')
+
+  await input.fill('whoami')
+  await input.press('Enter')
+  await expect(log).toContainText('Junior Full-Stack Developer')
+
+  await page.getByRole('button', { name: /Türkçeye geç/ }).click()
+  await expect(log).toContainText('Junior Full-Stack Geliştirici')
+
+  await input.fill('help')
+  await input.press('Enter')
+  await expect(log).toContainText('komutları listele')
+})
+
+test('case study opens directly from its hash', async ({ page }) => {
+  await page.goto('/#/case-study/backup-platform')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Backup Platform')
+})

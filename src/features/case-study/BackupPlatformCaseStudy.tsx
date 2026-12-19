@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useI18n } from '../../hooks/useI18n'
-import { architectureFlow, backupPlatformCaseStudy } from './caseStudyData'
+import { backupPlatformCaseStudy, type ArchitectureEdge } from './caseStudyData'
 
 function RichText({ text }: { text: string }) {
   return (
@@ -21,11 +21,12 @@ function RichText({ text }: { text: string }) {
   )
 }
 
-function ArchitectureDiagram() {
+function ArchitectureDiagram({ edges, arrow, caption }: { edges: ArchitectureEdge[]; arrow: string; caption: string }) {
   return (
     <figure className="rounded-lg border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-neutral-900">
+      <figcaption className="sr-only">{caption}</figcaption>
       <ul role="list" className="space-y-2 font-mono text-xs">
-        {architectureFlow.map((edge) => (
+        {edges.map((edge) => (
           <li key={`${edge.from}-${edge.to}`} className="flex flex-wrap items-center gap-2">
             <span className="rounded border border-neutral-300 bg-white px-2 py-1 text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
               {edge.from}
@@ -33,6 +34,7 @@ function ArchitectureDiagram() {
             <span aria-hidden="true" className="text-neutral-400">
               →
             </span>
+            <span className="sr-only">{arrow}</span>
             <span className="rounded border border-neutral-300 bg-white px-2 py-1 text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
               {edge.to}
             </span>
@@ -84,7 +86,7 @@ export function BackupPlatformCaseStudy() {
         </CaseStudySection>
 
         <CaseStudySection title={content.architectureTitle}>
-          <ArchitectureDiagram />
+          <ArchitectureDiagram edges={content.diagram} arrow={content.diagramArrow} caption={content.diagramCaption} />
           <p className="mt-4 leading-relaxed text-neutral-700 dark:text-neutral-300">
             <RichText text={content.architecture} />
           </p>

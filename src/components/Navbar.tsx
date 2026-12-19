@@ -1,5 +1,6 @@
 import { useI18n } from '../hooks/useI18n'
 import { useLogger } from '../hooks/useLogger'
+import { useHashRoute } from '../hooks/useHashRoute'
 import { LangToggle } from '../features/i18n/LangToggle'
 import { ThemeToggle } from '../features/theme/ThemeToggle'
 import { useEffect, useRef, useState } from 'react'
@@ -9,6 +10,7 @@ const NAV_ITEMS = ['projects', 'experience', 'skills', 'about', 'contact'] as co
 export function Navbar() {
   const { t } = useI18n()
   const { logger } = useLogger()
+  const hash = useHashRoute()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
@@ -39,7 +41,7 @@ export function Navbar() {
     })
 
     return () => observer.disconnect()
-  }, [])
+  }, [hash])
 
   const close = () => setMenuOpen(false)
 

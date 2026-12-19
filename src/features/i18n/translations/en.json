@@ -77,6 +77,25 @@
     "description": "I build backend services and web interfaces, from API to UI.",
     "status": "Open to work · Denizli or remote"
   },
+  "terminal": {
+    "commandLabel": "Terminal command",
+    "placeholder": "type help",
+    "output": "Terminal output",
+    "help": {
+      "help": "list commands",
+      "whoami": "who I am",
+      "ls": "list projects",
+      "cat": "CV file",
+      "clear": "clear the terminal"
+    },
+    "error": {
+      "notFound": "command not found",
+      "hint": "Type help for a list of commands.",
+      "noAccess": "No such file or directory",
+      "noFile": "No such file",
+      "missingOperand": "missing operand"
+    }
+  },
   "about": {
     "title": "About Me",
     "education": "Education",

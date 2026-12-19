@@ -27,6 +27,10 @@ function AppContent() {
   useEngagementTime(logger)
 
   useEffect(() => {
+    if (showingCaseStudy) {
+      window.scrollTo(0, 0)
+      return
+    }
     const target = hash.slice(1)
     if (!target) return
 
@@ -38,7 +42,7 @@ function AppContent() {
     }
 
     document.getElementById(id)?.scrollIntoView()
-  }, [hash])
+  }, [hash, showingCaseStudy])
 
   return (
     <ClickSpark

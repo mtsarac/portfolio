@@ -37,7 +37,7 @@ describe('runCommand', () => {
   })
 
   it('reports an unknown command', () => {
-    expect(runCommand('nope', context).output[0]).toBe('nope: command not found')
+    expect(runCommand('nope', context).output[0]).toBe('nope: terminal.error.notFound')
   })
 
   it('clears the terminal', () => {

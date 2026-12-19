@@ -10,7 +10,7 @@
 
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("/fonts/jetbrains-mono-regular.ttf") format("truetype");
+  src: url("/fonts/jetbrains-mono-latin-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
