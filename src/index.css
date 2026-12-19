@@ -1,21 +1,29 @@
 @import "tailwindcss";
-@import "@fontsource/open-sans/latin-400.css";
-@import "@fontsource/open-sans/latin-500.css";
-@import "@fontsource/open-sans/latin-600.css";
-@import "@fontsource/open-sans/latin-700.css";
-@import "@fontsource/open-sans/latin-ext-400.css";
-@import "@fontsource/open-sans/latin-ext-500.css";
-@import "@fontsource/open-sans/latin-ext-600.css";
-@import "@fontsource/open-sans/latin-ext-700.css";
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-brand: #003DA5;
   --color-brand-light: #8FB4FF;
-  --font-sans: "Open Sans", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-heading: "Open Sans", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, Consolas, monospace;
+  --font-sans: "Geist", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Geist", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
 }
 
 html {

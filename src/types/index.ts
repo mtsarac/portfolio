@@ -53,6 +53,25 @@ export interface Translations {
     description: string
     status: string
   }
+  terminal: {
+    commandLabel: string
+    placeholder: string
+    output: string
+    help: {
+      help: string
+      whoami: string
+      ls: string
+      cat: string
+      clear: string
+    }
+    error: {
+      notFound: string
+      hint: string
+      noAccess: string
+      noFile: string
+      missingOperand: string
+    }
+  }
   about: {
     title: string
     education: string
@@ -78,6 +97,7 @@ export interface Translations {
   }
   projects: {
     title: string
+    caseStudy: string
     thesis: {
       label: string
       name: string

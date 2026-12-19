@@ -100,7 +100,7 @@ export function SkillsSection() {
   const { t } = useI18n();
 
   return (
-    <Section id="skills" title={t("skills.title")} align="left" width="wide">
+    <Section id="skills" title={t("skills.title")}>
       <div className="space-y-10">
         {skillData.map((category) => (
           <SkillGroup key={category.title} items={category.items} titleKey={category.title} />

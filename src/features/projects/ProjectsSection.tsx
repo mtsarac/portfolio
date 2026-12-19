@@ -15,6 +15,7 @@ function ProjectCard({
   cta,
   href = '#contact',
   external = false,
+  caseStudyHref,
   className = '',
 }: {
   projectId: ProjectId
@@ -26,15 +27,16 @@ function ProjectCard({
   cta: string
   href?: string
   external?: boolean
+  caseStudyHref?: string
   className?: string
 }) {
-  const { lang } = useI18n()
+  const { t, lang } = useI18n()
   const { logger } = useLogger()
 
   return (
     <SpotlightCard className={`rounded-lg border-neutral-200 bg-white p-6 shadow-sm dark:border-neutral-700 dark:bg-neutral-800 ${className}`}>
       {label && (
-        <span className="inline-block px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 border border-neutral-300 rounded mb-4 dark:border-neutral-600">
+        <span className="inline-block px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-500 border border-neutral-300 rounded mb-4 dark:border-neutral-600 dark:text-neutral-300">
           {label}
         </span>
       )}
@@ -48,7 +50,7 @@ function ProjectCard({
         {stack.map((tech) => (
           <li
             key={tech.name}
-            className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium text-neutral-700 bg-neutral-100 border border-neutral-200 rounded-md dark:text-neutral-300 dark:bg-neutral-700 dark:border-neutral-600"
+            className="inline-flex items-center gap-1.5 px-3 py-1 font-mono text-xs font-medium text-neutral-700 bg-neutral-100 border border-neutral-200 rounded-md dark:text-neutral-200 dark:bg-neutral-700 dark:border-neutral-600"
           >
             <span
               className="w-2 h-2 rounded-full shrink-0"
@@ -62,22 +64,39 @@ function ProjectCard({
       <p className="mt-4 text-xs text-neutral-500 dark:text-neutral-400">
         {destination}
       </p>
-      <a
-        href={href}
-        target={external ? '_blank' : undefined}
-        rel={external ? 'noopener noreferrer' : undefined}
-        onClick={() =>
-          logger.logEvent('project_interest', {
-            project: projectId,
-            target: external ? 'github' : 'contact',
-            lang,
-          })
-        }
-        className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline dark:text-brand-light"
-      >
-        {external && <FaGithub size={14} />}
-        {cta} {"->"}
-      </a>
+      <div className="mt-3 flex flex-wrap items-center gap-4">
+        <a
+          href={href}
+          target={external ? '_blank' : undefined}
+          rel={external ? 'noopener noreferrer' : undefined}
+          onClick={() =>
+            logger.logEvent('project_interest', {
+              project: projectId,
+              target: external ? 'github' : 'contact',
+              lang,
+            })
+          }
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline dark:text-brand-light"
+        >
+          {external && <FaGithub size={14} />}
+          {cta} <span aria-hidden="true">-&gt;</span>
+        </a>
+        {caseStudyHref && (
+          <a
+            href={caseStudyHref}
+            onClick={() =>
+              logger.logEvent('project_interest', {
+                project: projectId,
+                target: 'case-study',
+                lang,
+              })
+            }
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline dark:text-brand-light"
+          >
+            {t('projects.caseStudy')} <span aria-hidden="true">-&gt;</span>
+          </a>
+        )}
+      </div>
     </SpotlightCard>
   )
 }
@@ -86,9 +105,9 @@ export function ProjectsSection() {
   const { t } = useI18n()
 
   return (
-    <Section id="projects" title={t('projects.title')} align="left" width="wide">
+    <Section id="projects" title={t("projects.title")}>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
-        {projects.map(({ projectId, i18nKey, labelKey, stack, href, external }, i) => (
+        {projects.map(({ projectId, i18nKey, labelKey, stack, href, external, caseStudyHref }, i) => (
           <ProjectCard
             key={projectId}
             projectId={projectId}
@@ -100,6 +119,7 @@ export function ProjectsSection() {
             cta={t(`projects.${i18nKey}.cta`)}
             href={href}
             external={external}
+            caseStudyHref={caseStudyHref}
             className={i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'}
           />
         ))}

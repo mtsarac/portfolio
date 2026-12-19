@@ -77,6 +77,25 @@
     "description": "API'den arayüze, backend servisleri ve web arayüzleri geliştiriyorum.",
     "status": "İş arıyorum · Denizli veya uzaktan"
   },
+  "terminal": {
+    "commandLabel": "Terminal komutu",
+    "placeholder": "help yazın",
+    "output": "Terminal çıktısı",
+    "help": {
+      "help": "komutları listele",
+      "whoami": "kim olduğum",
+      "ls": "projeleri listele",
+      "cat": "CV dosyası",
+      "clear": "terminali temizle"
+    },
+    "error": {
+      "notFound": "komut bulunamadı",
+      "hint": "Komut listesi için help yazın.",
+      "noAccess": "Böyle bir dosya veya dizin yok",
+      "noFile": "Böyle bir dosya yok",
+      "missingOperand": "eksik işlenen"
+    }
+  },
   "about": {
     "title": "Hakkımda",
     "education": "Eğitim",
@@ -102,6 +121,7 @@
   },
   "projects": {
     "title": "Projeler",
+    "caseStudy": "Vaka çalışmasını oku",
     "thesis": {
       "label": "Tez Projesi",
       "name": "Adrenal Anomali Tespit Sistemi",

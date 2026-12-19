@@ -6,11 +6,9 @@ interface SectionProps {
   title: string
   children: ReactNode
   className?: string
-  align?: 'center' | 'left'
-  width?: 'narrow' | 'wide'
 }
 
-export function Section({ id, title, children, className = '', align = 'center', width = 'narrow' }: SectionProps) {
+export function Section({ id, title, children, className = '' }: SectionProps) {
   const { logger } = useLogger()
   const viewed = useRef(false)
 
@@ -44,8 +42,8 @@ export function Section({ id, title, children, className = '', align = 'center',
 
   return (
     <section id={id} className={`scroll-mt-16 py-20 px-4 ${className}`}>
-      <div className={`${width === 'wide' ? 'max-w-5xl' : 'max-w-3xl'} mx-auto`}>
-        <h2 className={`text-3xl font-heading font-bold mb-12 text-neutral-900 dark:text-neutral-100 ${align === 'left' ? 'text-left' : 'text-center'}`}>
+      <div className="max-w-5xl mx-auto">
+        <h2 className="text-3xl font-heading font-bold mb-12 text-left text-neutral-900 dark:text-neutral-100">
           {title}
         </h2>
         {children}

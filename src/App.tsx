@@ -14,27 +14,35 @@ import { useLogger } from './hooks/useLogger'
 import { useTheme } from './hooks/useTheme'
 import { useScrollDepth } from './hooks/useScrollDepth'
 import { useEngagementTime } from './hooks/useEngagementTime'
+import { useHashRoute } from './hooks/useHashRoute'
+import { BackupPlatformCaseStudy } from './features/case-study'
 
 function AppContent() {
   const { logger } = useLogger()
   const { resolved } = useTheme()
+  const hash = useHashRoute()
+  const showingCaseStudy = hash === '#/case-study/backup-platform'
 
   useScrollDepth(logger)
   useEngagementTime(logger)
 
   useEffect(() => {
-    const hash = window.location.hash.slice(1)
-    if (!hash) return
+    if (showingCaseStudy) {
+      window.scrollTo(0, 0)
+      return
+    }
+    const target = hash.slice(1)
+    if (!target) return
 
     let id: string
     try {
-      id = decodeURIComponent(hash)
+      id = decodeURIComponent(target)
     } catch {
       return
     }
 
     document.getElementById(id)?.scrollIntoView()
-  }, [])
+  }, [hash, showingCaseStudy])
 
   return (
     <ClickSpark
@@ -46,12 +54,18 @@ function AppContent() {
     >
       <div className="relative">
         <Layout>
-          <HeroSection />
-          <ProjectsSection />
-          <ExperienceSection />
-          <SkillsSection />
-          <AboutSection />
-          <ContactSection />
+          {showingCaseStudy ? (
+            <BackupPlatformCaseStudy />
+          ) : (
+            <>
+              <HeroSection />
+              <ProjectsSection />
+              <ExperienceSection />
+              <SkillsSection />
+              <AboutSection />
+              <ContactSection />
+            </>
+          )}
         </Layout>
       </div>
     </ClickSpark>
