@@ -112,13 +112,13 @@
     "backup": {
       "name": "Backup Platform",
       "desc": "Dosya, PostgreSQL ve SQL Server için Windows ve Linux agent'lı, çok kiracılı (multi-tenant) yedekleme platformu. Quartz.NET zamanlamalı ve PostgreSQL destekli ASP.NET Core backend, backend'den düzenli olarak iş çeken ve yedekleri yerel, merkezi, SFTP veya Google Drive hedeflerine alan agent'lar, SignalR ile erişilebilirlik ipuçları ve görevler, çalıştırmalar ile geri yüklemeler için React arayüzü.",
-      "destination": "Açık kaynak, stajım sırasında geliştirildi",
+      "destination": "GitHub'da kaynak kodu, stajım sırasında geliştirildi",
       "cta": "GitHub'da görüntüle"
     },
     "kaydetmail": {
       "name": "Kaydetmail",
       "desc": "Çevrimdışı öncelikli, çok hesaplı IMAP/SMTP mail istemcisi. PostgreSQL destekli .NET 10 backend postaları senkronize eder, değişiklikleri önce mail sunucusuna uygular ve push bildirimi gönderir; Flutter uygulaması yerel önbellek, arama, etiket, erteleme ve çevrimdışı kuyruklanan işlemler sunar.",
-      "destination": "Açık kaynak, stajım sırasında geliştirildi",
+      "destination": "GitHub'da kaynak kodu, stajım sırasında geliştirildi",
       "cta": "GitHub'da görüntüle"
     },
     "hobby": {

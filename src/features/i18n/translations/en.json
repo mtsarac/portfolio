@@ -112,13 +112,13 @@
     "backup": {
       "name": "Backup Platform",
       "desc": "A multi-tenant backup platform for files, PostgreSQL and SQL Server, with Windows and Linux agents. ASP.NET Core backend with Quartz.NET scheduling and PostgreSQL, agents that poll for work and back up to local, central, SFTP, or Google Drive targets, SignalR availability hints, and a React interface for jobs, runs, and restores.",
-      "destination": "Open source, built during my internship",
+      "destination": "Source on GitHub, built during my internship",
       "cta": "View on GitHub"
     },
     "kaydetmail": {
       "name": "Kaydetmail",
       "desc": "An offline-first, multi-account IMAP/SMTP mail client. A .NET 10 backend with PostgreSQL syncs mail, applies changes on the mail server first and sends push notifications, paired with a Flutter app that has a local cache, search, labels, snooze, and queued offline actions.",
-      "destination": "Open source, built during my internship",
+      "destination": "Source on GitHub, built during my internship",
       "cta": "View on GitHub"
     },
     "hobby": {
