@@ -1,4 +1,4 @@
-import { test, expect, type Locator } from '@playwright/test'
+import { test, expect, type Locator, type Page } from '@playwright/test'
 
 const SECTION_IDS = ['hero', 'projects', 'experience', 'skills', 'about', 'contact']
 
@@ -130,4 +130,56 @@ test('serves prerendered HTML for each language without running JavaScript', asy
   expect(turkishCaseStudy).toContain('<html lang="tr">')
   expect(turkishCaseStudy).toContain('Backup Platform')
   expect(turkishCaseStudy).not.toContain('<div id="root"></div>')
+})
+
+async function holdBundle(page: Page): Promise<() => void> {
+  let release = () => {}
+  const gate = new Promise<void>((resolve) => { release = resolve })
+  await page.route('**/assets/*.js', async (route) => {
+    await gate
+    await route.continue()
+  })
+  return release
+}
+
+for (const path of ['/', '/tr/']) {
+  test(`reuses the prerendered h1 when the bundle runs on ${path}`, async ({ page }) => {
+    const release = await holdBundle(page)
+    await page.goto(path, { waitUntil: 'commit' })
+    const heading = page.locator('#hero h1')
+    await heading.waitFor()
+    await heading.evaluate((element) => element.setAttribute('data-prerendered', 'true'))
+    release()
+    await page.waitForLoadState('load')
+    await expect(page.locator('#hero h1')).toHaveAttribute('data-prerendered', 'true')
+  })
+}
+
+test('renders an unknown Turkish path without a hydration error', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  await page.goto('/tr/unknown')
+  await expect(page.locator('#hero h1')).toBeVisible()
+  expect(errors.filter((text) => /hydrat/i.test(text))).toEqual([])
+})
+
+test('keeps the hash when redirecting / to /tr/', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('portfolio_lang', 'tr'))
+  await page.goto('/#projects')
+  await expect(page).toHaveURL(/\/tr\/#projects$/)
+})
+
+test('keeps search and hash when redirecting / to /tr/', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('portfolio_lang', 'tr'))
+  await page.goto('/?utm_source=x#contact')
+  await expect(page).toHaveURL(/\/tr\/\?utm_source=x#contact$/)
+})
+
+test('sends a legacy case study hash to the Turkish page when Turkish is remembered', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('portfolio_lang', 'tr'))
+  await page.goto('/#/case-study/backup-platform')
+  await expect(page).toHaveURL(/\/tr\/case-study\/backup-platform\/$/)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Backup Platform')
 })

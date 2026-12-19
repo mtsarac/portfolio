@@ -34,3 +34,10 @@ export function otherLanguage(lang: Language): Language {
 
 export const SITE_PAGES: SitePage[] = ['home', 'case-study']
 export const SITE_LANGUAGES: Language[] = ['en', 'tr']
+
+export function isKnownPath(pathname: string): boolean {
+  const normalized = pathname.replace(/\/+$/, '') || '/'
+  return SITE_LANGUAGES.some((lang) =>
+    SITE_PAGES.some((page) => (pathFor(lang, page).replace(/\/+$/, '') || '/') === normalized),
+  )
+}

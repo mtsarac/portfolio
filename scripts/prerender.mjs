@@ -67,7 +67,7 @@ const routes = SITE_LANGUAGES.flatMap((lang) => SITE_PAGES.map((page) => ({ lang
 for (const route of routes) {
   const html = template
     .replace('<html lang="en">', `<html lang="${route.lang}">`)
-    .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, `<!--seo:start-->\n${seoBlock(route.lang, route.page)}\n    <!--seo:end-->`)
+    .replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, seoBlock(route.lang, route.page))
     .replace('<div id="root"></div>', `<div id="root">${render(route.path)}</div>`)
   const target = join('dist', outputPath(route))
   await mkdir(dirname(target), { recursive: true })

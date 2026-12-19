@@ -1,22 +1,45 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './App'
-import { pathFor, routeFromPath } from './features/routing/siteRoutes'
+import { isKnownPath, pathFor, routeFromPath } from './features/routing/siteRoutes'
 
 const path = window.location.pathname
 const route = routeFromPath(path)
-const legacyCaseStudy = window.location.hash === '#/case-study/backup-platform'
 const rememberedLanguage = localStorage.getItem('portfolio_lang')
+const legacyCaseStudy = window.location.hash === '#/case-study/backup-platform'
 
-if (legacyCaseStudy) {
-  window.location.replace(pathFor(route.lang, 'case-study'))
-} else if (path === '/' && rememberedLanguage === 'tr') {
-  window.location.replace(pathFor('tr', 'home'))
+function redirectTarget(): string | null {
+  if (legacyCaseStudy) {
+    const lang = rememberedLanguage === 'tr' ? 'tr' : route.lang
+    return `${pathFor(lang, 'case-study')}${window.location.search}`
+  }
+  if (path === '/' && rememberedLanguage === 'tr') {
+    return `${pathFor('tr', 'home')}${window.location.search}${window.location.hash}`
+  }
+  return null
+}
+
+const target = redirectTarget()
+
+if (target) {
+  window.location.replace(target)
 } else {
-  createRoot(document.getElementById('root')!).render(
+  const rootElement = document.getElementById('root')!
+  const app = (
     <StrictMode>
       <App />
-    </StrictMode>,
+    </StrictMode>
   )
+  const canHydrate =
+    rootElement.hasChildNodes() &&
+    isKnownPath(path) &&
+    document.documentElement.lang === route.lang
+
+  if (canHydrate) {
+    hydrateRoot(rootElement, app)
+  } else {
+    rootElement.replaceChildren()
+    createRoot(rootElement).render(app)
+  }
 }
