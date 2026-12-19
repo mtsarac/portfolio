@@ -11,7 +11,6 @@ function ProjectCard({
   title,
   desc,
   stack,
-  metrics,
   destination,
   cta,
   href = '#contact',
@@ -20,7 +19,6 @@ function ProjectCard({
 }: {
   projectId: ProjectId
   label?: string
-  metrics?: string[]
   title: string
   desc: string
   stack: ProjectStackItem[]
@@ -46,15 +44,6 @@ function ProjectCard({
       <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-5">
         {desc}
       </p>
-      {metrics && metrics.length > 0 && (
-        <ul role="list" className="flex flex-wrap gap-2 mb-5 -mt-2">
-          {metrics.map((metric) => (
-            <li key={metric} className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-              {metric}
-            </li>
-          ))}
-        </ul>
-      )}
       <ul role="list" className="flex flex-wrap gap-2">
         {stack.map((tech) => (
           <li
@@ -94,7 +83,7 @@ function ProjectCard({
 }
 
 export function ProjectsSection() {
-  const { t, tList } = useI18n()
+  const { t } = useI18n()
 
   return (
     <Section id="projects" title={t('projects.title')} align="left" width="wide">
@@ -104,7 +93,6 @@ export function ProjectsSection() {
             key={projectId}
             projectId={projectId}
             label={labelKey ? t(labelKey) : undefined}
-            metrics={tList(`projects.${i18nKey}.metrics`)}
             title={t(`projects.${i18nKey}.name`)}
             desc={t(`projects.${i18nKey}.desc`)}
             stack={stack}

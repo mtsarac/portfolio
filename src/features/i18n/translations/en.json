@@ -112,7 +112,6 @@
     "backup": {
       "name": "Backup Platform",
       "desc": "A multi-tenant backup platform for files, PostgreSQL and SQL Server, with Windows and Linux agents. ASP.NET Core backend with Quartz.NET scheduling and PostgreSQL, agents that poll for work and back up to local, central, SFTP, or Google Drive targets, SignalR availability hints, and a React interface for jobs, runs, and restores.",
-      "metrics": ["1,641 commits", "10 ADRs"],
       "destination": "Open source, built during my internship",
       "cta": "View on GitHub"
     },
@@ -133,7 +132,7 @@
       "label": "Source on GitHub",
       "name": "Wanetra",
       "desc": "A self-hosted internet and WAN health monitoring app for homelabs. ASP.NET Core backend with SQLite and EF Core, a React/TypeScript frontend, LibreSpeed-compatible tests, and Prometheus metrics, packaged as a single Docker container.",
-      "destination": "Open source, actively developed, latest release v0.4.3",
+      "destination": "Source on GitHub, actively developed, latest release v0.4.3",
       "cta": "View on GitHub"
     }
   },

@@ -95,7 +95,6 @@ export interface Translations {
     backup: {
       name: string
       desc: string
-      metrics: string[]
       destination: string
       cta: string
     }

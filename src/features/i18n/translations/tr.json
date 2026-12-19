@@ -112,7 +112,6 @@
     "backup": {
       "name": "Backup Platform",
       "desc": "Dosya, PostgreSQL ve SQL Server için Windows ve Linux agent'lı, çok kiracılı (multi-tenant) yedekleme platformu. Quartz.NET zamanlamalı ve PostgreSQL destekli ASP.NET Core backend, backend'den düzenli olarak iş çeken ve yedekleri yerel, merkezi, SFTP veya Google Drive hedeflerine alan agent'lar, SignalR ile erişilebilirlik ipuçları ve görevler, çalıştırmalar ile geri yüklemeler için React arayüzü.",
-      "metrics": ["1.641 commit", "10 ADR"],
       "destination": "Açık kaynak, stajım sırasında geliştirildi",
       "cta": "GitHub'da görüntüle"
     },
@@ -133,7 +132,7 @@
       "label": "GitHub'da kaynak kodu",
       "name": "Wanetra",
       "desc": "Ev sunucuları için kendi sunucunuzda barındırabileceğiniz internet ve WAN sağlığı izleme uygulaması. SQLite ve EF Core ile ASP.NET Core backend, React/TypeScript frontend, LibreSpeed uyumlu testler ve Prometheus metrikleri; tek bir Docker container olarak paketlenmiştir.",
-      "destination": "Açık kaynak, aktif geliştirme, son sürüm v0.4.3",
+      "destination": "GitHub'da kaynak kodu, aktif geliştirme, son sürüm v0.4.3",
       "cta": "GitHub'da görüntüle"
     }
   },
