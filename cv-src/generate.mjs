@@ -72,6 +72,7 @@ main li::before { content: "•"; position: absolute; left: 0.5mm; }
     `<aside>
 <section><h2>${esc(c.headings.contact)}</h2><ul>${contact.map((l) => `<li>${item(l)}</li>`).join("")}</ul></section>
 <section class="skills"><h2>${esc(c.headings.skills)}</h2>${skillsHtml(c)}</section>
+${c.languages ? `<section><h2>${esc(c.headings.languages)}</h2><ul>${c.languages.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></section>` : ""}
 </aside>
 <main>
 <h1>${esc(c.name)}</h1>
@@ -102,7 +103,7 @@ h2 { font-size: 9pt; letter-spacing: 0.2em; text-transform: uppercase; color: #4
 li { padding-left: 4mm; position: relative; }
 li::before { content: "•"; position: absolute; left: 0.5mm; }
 .proj { margin-bottom: 1.2mm; }
-.proj a { color: #0b4fa8; text-decoration: underline; }
+.proj a { color: #0b4fa8; text-decoration: underline; white-space: nowrap; }
 .skills p { margin-bottom: 0.4mm; }
 `,
     `<h1>${esc(c.name)}</h1>
@@ -117,7 +118,7 @@ ${c.projects.map(project).join("")}
 <h2>${esc(c.headings.education)}</h2>
 ${c.education.map((e) => `<div class="edu"><div class="row"><span>${esc(e.school)} – ${esc(e.degree)}</span><span class="d">${esc(e.date)}${e.meta ? " | " + esc(e.meta) : ""}</span></div>${ul(e.bullets)}</div>`).join("")}
 <h2>${esc(c.headings.skills)}</h2>
-<div class="skills">${c.skills.map((g) => `<p>${esc(skillLine(g))}</p>`).join("")}</div>`,
+<div class="skills">${c.skills.map((g) => `<p>${esc(skillLine(g))}</p>`).join("")}</div>${c.languages ? `<h2>${esc(c.headings.languages)}</h2><p>${esc(c.languages.join(", "))}</p>` : ""}`,
   );
 
 const modern = (c) =>
@@ -153,6 +154,7 @@ main li::before { content: "•"; position: absolute; left: 0.5mm; color: #3a5a9
 <ul>${contact.map((l) => `<li>${item(l)}</li>`).join("")}</ul>
 <h2>${esc(c.headings.skills)}</h2>
 <div class="skills">${skillsHtml(c)}</div>
+${c.languages ? `<h2>${esc(c.headings.languages)}</h2><ul>${c.languages.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
 </aside>
 <main>
 <section><h2>${esc(c.headings.summary)}</h2><p>${esc(c.summary)}</p></section>
@@ -218,6 +220,7 @@ ${c.projects.map(texProject).join("\n")}
 ${c.education.map((e) => `\\cventry{${tex(e.date)}}{${tex(e.degree)}}{${tex(e.school)}}{}{${tex(e.meta ?? "")}}{${texItems(e.bullets)}}`).join("\n")}
 \\section{${tex(c.headings.skills)}}
 ${c.skills.map((g) => `\\cvitem{${tex(g.heading)}}{${tex(skillLine(g))}}`).join("\n")}
+${c.languages ? `\\cvitem{${tex(c.headings.languages)}}{${tex(c.languages.join(", "))}}` : ""}
 \\end{document}
 `;
 };

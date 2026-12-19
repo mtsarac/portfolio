@@ -7,26 +7,14 @@ export type ProjectId = 'thesis' | 'homelab' | 'wanetra' | 'backup' | 'kaydetmai
 
 export interface ProjectEntry {
   projectId: ProjectId
-  /** Translation namespace under `projects.` */
   i18nKey: string
+  labelKey?: string
   stack: ProjectStackItem[]
   href?: string
   external?: boolean
 }
 
 export const projects: ProjectEntry[] = [
-  {
-    projectId: 'thesis',
-    i18nKey: 'thesis',
-    stack: [
-      { name: 'NestJS', color: '#E0234E' },
-      { name: 'PostgreSQL', color: '#4169E1' },
-      { name: 'React Native', color: '#61DAFB' },
-      { name: 'TypeScript', color: '#3178C6' },
-      { name: 'Expo', color: '#000020' },
-      { name: 'TypeORM', color: '#E05C2E' },
-    ],
-  },
   {
     projectId: 'backup',
     i18nKey: 'backup',
@@ -56,8 +44,38 @@ export const projects: ProjectEntry[] = [
     external: true,
   },
   {
+    projectId: 'wanetra',
+    i18nKey: 'wanetra',
+    labelKey: 'projects.wanetra.label',
+    stack: [
+      { name: '.NET', color: '#512BD4' },
+      { name: 'ASP.NET Core', color: '#512BD4' },
+      { name: 'React', color: '#61DAFB' },
+      { name: 'TypeScript', color: '#3178C6' },
+      { name: 'SQLite', color: '#003B57' },
+      { name: 'Docker', color: '#2496ED' },
+      { name: 'Prometheus', color: '#E6522C' },
+    ],
+    href: 'https://github.com/mtsarac/Wanetra',
+    external: true,
+  },
+  {
+    projectId: 'thesis',
+    i18nKey: 'thesis',
+    labelKey: 'projects.thesis.label',
+    stack: [
+      { name: 'NestJS', color: '#E0234E' },
+      { name: 'PostgreSQL', color: '#4169E1' },
+      { name: 'React Native', color: '#61DAFB' },
+      { name: 'TypeScript', color: '#3178C6' },
+      { name: 'Expo', color: '#000020' },
+      { name: 'TypeORM', color: '#E05C2E' },
+    ],
+  },
+  {
     projectId: 'homelab',
     i18nKey: 'hobby',
+    labelKey: 'projects.hobby.label',
     stack: [
       { name: 'Docker', color: '#2496ED' },
       { name: 'Traefik', color: '#EE5023' },
@@ -70,20 +88,5 @@ export const projects: ProjectEntry[] = [
       { name: 'Cloudflared', color: '#F38020' },
       { name: 'NetBird', color: '#F68330' },
     ],
-  },
-  {
-    projectId: 'wanetra',
-    i18nKey: 'wanetra',
-    stack: [
-      { name: '.NET', color: '#512BD4' },
-      { name: 'ASP.NET Core', color: '#512BD4' },
-      { name: 'React', color: '#61DAFB' },
-      { name: 'TypeScript', color: '#3178C6' },
-      { name: 'SQLite', color: '#003B57' },
-      { name: 'Docker', color: '#2496ED' },
-      { name: 'Prometheus', color: '#E6522C' },
-    ],
-    href: 'https://github.com/mtsarac/Wanetra',
-    external: true,
   },
 ]

@@ -38,6 +38,9 @@ export function HeroSection() {
       <p className="max-w-xl text-neutral-600 dark:text-neutral-400 leading-relaxed">
         {t("hero.description")}
       </p>
+      <p className="mt-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+        {t("hero.status")}
+      </p>
       <div className="flex flex-wrap justify-center gap-4 mt-10 max-w-full">
         <a
           href={cvHref}

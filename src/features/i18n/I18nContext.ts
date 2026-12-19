@@ -4,6 +4,7 @@ import type { Language } from '../../types'
 export interface I18nContextType {
   lang: Language
   t: (path: string) => string
+  tList: (path: string) => string[]
   toggleLang: () => void
 }
 

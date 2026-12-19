@@ -1,6 +1,6 @@
 import { test, expect, type Locator } from '@playwright/test'
 
-const SECTION_IDS = ['hero', 'about', 'experience', 'projects', 'skills', 'contact']
+const SECTION_IDS = ['hero', 'projects', 'experience', 'skills', 'about', 'contact']
 
 const VIEWPORTS = [
   { width: 1440, height: 900 },
@@ -35,6 +35,9 @@ for (const viewport of VIEWPORTS) {
   test(`every section heading, card and first item stay visible at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport)
     await page.goto('/')
+
+    const sectionIds = await page.locator('main section[id]').evaluateAll((sections) => sections.map((section) => section.id))
+    expect(sectionIds).toEqual(SECTION_IDS)
 
     for (const id of SECTION_IDS) {
       const section = page.locator(`#${id}`)

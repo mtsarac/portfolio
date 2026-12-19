@@ -11,7 +11,7 @@ export const content = {
   en: {
     lang: "en",
     name: "Muhammet Saraç",
-    title: "Computer Engineer",
+    title: "Junior Full-Stack Developer · .NET, React",
     pdfTitle: "Muhammet Saraç - CV",
     headings: {
       summary: "Summary",
@@ -20,21 +20,16 @@ export const content = {
       experience: "Experience",
       projects: "Projects",
       education: "Education",
+      languages: "Languages",
     },
     summary:
       "Computer engineering graduate (Pamukkale University, October 2026, GPA 3.34/4.00, honor student) building backend-heavy web applications with .NET, PostgreSQL and React. Built a multi-tenant backup platform and an offline-first mail client during a software internship. Seeking junior software developer roles.",
+    languages: ["English (C1)"],
     skills: [
-      { heading: "Programming Languages", items: ["C#, Java, TypeScript", "SQL, HTML, CSS"] },
-      {
-        heading: "Frameworks & Technologies",
-        items: [
-          "Frontend: React, Next.js",
-          "Mobile: React Native, Flutter, Expo",
-          "Backend: .NET, .NET Web API, NestJS, REST API",
-          "Databases: PostgreSQL, MS SQL Server",
-        ],
-      },
-      { heading: "Tools & Software", items: ["Git/GitHub, Docker, Linux"] },
+      { heading: "Languages", items: ["C#, TypeScript, SQL, HTML, CSS"] },
+      { heading: "Backend", items: [".NET (ASP.NET Core), PostgreSQL, SQL Server"] },
+      { heading: "Frontend and Mobile", items: ["React, React Native, Flutter"] },
+      { heading: "Tools", items: ["Docker, Git, Linux"] },
     ],
     experience: [
       {
@@ -59,15 +54,6 @@ export const content = {
           "References available on request.",
         ],
       },
-      {
-        org: "TNC Group / Social Office",
-        role: "IT Intern",
-        date: "2026",
-        bullets: [
-          "Built Python CLI app with JSON storage.",
-          "Delivered Excel dashboard, AutoCAD drawing and Blender 3D room.",
-        ],
-      },
     ],
     projects: [
       {
@@ -76,17 +62,17 @@ export const content = {
       },
       {
         name: "Backup Platform",
-        desc: "Multi-tenant backup for files, PostgreSQL and SQL Server with Windows and Linux agents. Open source:",
+        desc: "Multi-tenant backup for files, PostgreSQL and SQL Server with Windows and Linux agents. Source on GitHub:",
         link: { text: "backup-platform", url: "https://github.com/mtsarac/backup-platform" },
       },
       {
         name: "Kaydetmail",
-        desc: "Offline-first IMAP/SMTP client: .NET 10 + PostgreSQL backend, Flutter app. Open source:",
+        desc: "Offline-first IMAP/SMTP client: .NET 10 + PostgreSQL backend, Flutter app. Source on GitHub:",
         link: { text: "kaydetmail-mono", url: "https://github.com/mtsarac/kaydetmail-mono" },
       },
       {
         name: "Wanetra",
-        desc: "Self-hosted internet and WAN health monitor: ASP.NET Core, React, SQLite, Docker. Open source:",
+        desc: "Self-hosted internet and WAN health monitor: ASP.NET Core, React, SQLite, Docker. Source on GitHub:",
         link: { text: "Wanetra", url: "https://github.com/mtsarac/Wanetra" },
       },
     ],
@@ -113,7 +99,7 @@ export const content = {
   tr: {
     lang: "tr",
     name: "Muhammet Saraç",
-    title: "Bilgisayar Mühendisi",
+    title: "Junior Full-Stack Geliştirici · .NET, React",
     pdfTitle: "Muhammet Saraç - CV",
     headings: {
       summary: "Özet",
@@ -122,21 +108,16 @@ export const content = {
       experience: "Deneyim",
       projects: "Projeler",
       education: "Eğitim",
+      languages: "Diller",
     },
     summary:
-      "Bilgisayar mühendisliği mezunu (Pamukkale Üniversitesi, Ekim 2026, 3.34/4.00 not ortalaması, onur öğrencisi). .NET, PostgreSQL ve React ile backend ağırlıklı web uygulamaları geliştiriyorum. Yazılım stajında çok kiracılı bir yedekleme platformu ve çevrimdışı öncelikli bir mail istemcisi geliştirdim. Junior yazılım geliştirici pozisyonları arıyorum.",
+      "Bilgisayar mühendisliği mezunu (Pamukkale Üniversitesi, Ekim 2026, 3.34/4.00 not ortalaması, onur öğrencisi). .NET, PostgreSQL ve React ile backend ağırlıklı web uygulamaları geliştiriyorum. Yazılım stajında çok kiracılı (multi-tenant) bir yedekleme platformu ve çevrimdışı öncelikli bir mail istemcisi geliştirdim. Ürüne gerçek katkı vereceğim junior full-stack pozisyonları arıyorum.",
+    languages: ["İngilizce (C1)"],
     skills: [
-      { heading: "Programlama Dilleri", items: ["C#, Java, TypeScript", "SQL, HTML, CSS"] },
-      {
-        heading: "Framework ve Teknolojiler",
-        items: [
-          "Frontend: React, Next.js",
-          "Mobil: React Native, Flutter, Expo",
-          "Backend: .NET, .NET Web API, NestJS, REST API",
-          "Veritabanı: PostgreSQL, MS SQL Server",
-        ],
-      },
-      { heading: "Araçlar ve Yazılımlar", items: ["Git/GitHub, Docker, Linux"] },
+      { heading: "Diller", items: ["C#, TypeScript, SQL, HTML, CSS"] },
+      { heading: "Backend", items: [".NET (ASP.NET Core), PostgreSQL, SQL Server"] },
+      { heading: "Frontend ve Mobil", items: ["React, React Native, Flutter"] },
+      { heading: "Araçlar", items: ["Docker, Git, Linux"] },
     ],
     experience: [
       {
@@ -155,19 +136,10 @@ export const content = {
         role: "Yazılım Stajyeri, Denizli",
         date: "Eyl – Eki 2026",
         bullets: [
-          "Dosya, PostgreSQL ve SQL Server için yedekleme platformu: çok kiracılı ASP.NET Core API, Windows ve Linux agent'ları, React arayüzü.",
+          "Dosya, PostgreSQL ve SQL Server için yedekleme platformu: çok kiracılı (multi-tenant) ASP.NET Core API, Windows ve Linux agent'ları, React arayüzü.",
           "Çevrimdışı öncelikli IMAP/SMTP mail istemcisi: .NET 10 + PostgreSQL backend, Flutter uygulaması.",
           "E-Mutabakat web uygulamasına küçük katkı: backend düzeltmeleri, erişilebilir arayüz.",
           "Referans istenirse paylaşılır.",
-        ],
-      },
-      {
-        org: "TNC Group / Social Office",
-        role: "BT Stajyeri",
-        date: "2026",
-        bullets: [
-          "JSON tabanlı Python CLI uygulaması geliştirdim.",
-          "Excel dashboard, AutoCAD çizim ve Blender 3D oda teslim ettim.",
         ],
       },
     ],
@@ -178,17 +150,17 @@ export const content = {
       },
       {
         name: "Backup Platform",
-        desc: "Dosya, PostgreSQL ve SQL Server için çok kiracılı yedekleme, Windows ve Linux agent'ları. Açık kaynak:",
+        desc: "Dosya, PostgreSQL ve SQL Server için çok kiracılı (multi-tenant) yedekleme, Windows ve Linux agent'ları. GitHub'da kaynak kodu:",
         link: { text: "backup-platform", url: "https://github.com/mtsarac/backup-platform" },
       },
       {
         name: "Kaydetmail",
-        desc: "Çevrimdışı öncelikli IMAP/SMTP istemcisi: .NET 10 + PostgreSQL backend, Flutter uygulaması. Açık kaynak:",
+        desc: "Çevrimdışı öncelikli IMAP/SMTP istemcisi: .NET 10 + PostgreSQL backend, Flutter uygulaması. GitHub'da kaynak kodu:",
         link: { text: "kaydetmail-mono", url: "https://github.com/mtsarac/kaydetmail-mono" },
       },
       {
         name: "Wanetra",
-        desc: "Kendi sunucunda çalışan internet ve WAN sağlığı izleyicisi: ASP.NET Core, React, SQLite, Docker. Açık kaynak:",
+        desc: "Kendi sunucunda çalışan internet ve WAN sağlığı izleyicisi: ASP.NET Core, React, SQLite, Docker. GitHub'da kaynak kodu:",
         link: { text: "Wanetra", url: "https://github.com/mtsarac/Wanetra" },
       },
     ],

@@ -11,16 +11,19 @@
     "intro": "Staj süreçlerimde backend ve mobil uygulama geliştirme, iş analizi, veri tabanı tasarımı ve kurumsal BT süreçlerinde uygulamalı deneyim kazandım.",
     "documents": "Belgeler",
     "certificate": "Sertifika",
-    "referenceLetter": "Referans Mektubu",
-    "view": "Görüntüle",
-    "download": "İndir",
-    "viewDownload": "Görüntüle / İndir",
+    "more": "Daha fazla",
+    "less": "Daha az",
     "adm": {
       "company": "ADM Elektrik Dağıtım",
       "department": "Bilgi Teknolojileri / Dijital İş Uygulamaları",
       "period": "Temmuz 2026 - Ağustos 2026",
       "location": "Denizli, Türkiye",
       "description": "Dijital İş Uygulamaları biriminde iş analizi, veri tabanı tasarımı, web prototipleme ve kurumsal BT süreçleri üzerine çalıştım. BT envanteri ve zimmet için PostgreSQL veritabanı tasarlayıp kodladım, müşteri talep yönetimi case study'sini React prototipiyle tamamladım ve SAP, Jira, Solution Manager, Qlik, SCADA ve OSOS gibi kurumsal sistemlerin işleyişini gözlemledim. Referans istenirse paylaşılabilir.",
+      "results": [
+        "BT envanteri ve zimmet için PostgreSQL veritabanı tasarladım",
+        "Müşteri talep yönetimi case study'sini React prototipiyle tamamladım",
+        "SAP, Jira ve Qlik kurumsal iş akışlarını gözlemledim"
+      ],
       "highlights": {
         "inventory": {
           "title": "BT Envanter, Stok ve Zimmet Sistemi",
@@ -45,11 +48,16 @@
       "department": "Yazılım Geliştirme",
       "period": "Eylül 2026 - Ekim 2026",
       "location": "Denizli, Türkiye",
-      "description": "Dosya, PostgreSQL ve SQL Server için çok kiracılı bir yedekleme platformu ve çevrimdışı öncelikli bir mail istemcisi geliştirdim, firmanın bir web uygulamasına küçük katkı yaptım. Çalışmalar backend servisleri, veri tabanı, CI ile React ve Flutter istemcilerini kapsadı. Referans istenirse paylaşılabilir.",
+      "description": "Dosya, PostgreSQL ve SQL Server için çok kiracılı (multi-tenant) bir yedekleme platformu ve çevrimdışı öncelikli bir mail istemcisi geliştirdim, firmanın bir web uygulamasına küçük katkı yaptım. Çalışmalar backend servisleri, veri tabanı, CI ile React ve Flutter istemcilerini kapsadı. Referans istenirse paylaşılabilir.",
+      "results": [
+        "Dosya, PostgreSQL ve SQL Server için çok kiracılı (multi-tenant) bir yedekleme platformu geliştirdim",
+        "Çevrimdışı öncelikli bir IMAP/SMTP mail istemcisi geliştirdim",
+        "E-Mutabakat web uygulamasına katkı yaptım"
+      ],
       "highlights": {
         "backup": {
           "title": "Dosya, PostgreSQL ve SQL Server için Backup Platform",
-          "desc": "Dosya, PostgreSQL ve SQL Server için merkezi, çok kiracılı bir yedekleme platformu geliştirdim: Quartz.NET zamanlamalı ASP.NET Core backend ve durumu PostgreSQL'de tutan yapı, backend'den düzenli olarak iş çeken Windows ve Linux agent'ı, yerel, merkezi, SFTP veya Google Drive hedeflerine replika saklama, görevler, çalıştırmalar ve geri yüklemeler için React arayüzü. CI ve Docker paketlemeyi kurdum."
+          "desc": "Dosya, PostgreSQL ve SQL Server için merkezi, çok kiracılı (multi-tenant) bir yedekleme platformu geliştirdim: Quartz.NET zamanlamalı ASP.NET Core backend ve durumu PostgreSQL'de tutan yapı, backend'den düzenli olarak iş çeken Windows ve Linux agent'ı, yerel, merkezi, SFTP veya Google Drive hedeflerine replika saklama, görevler, çalıştırmalar ve geri yüklemeler için React arayüzü. CI ve Docker paketlemeyi kurdum."
         },
         "kaydetmail": {
           "title": "Kaydetmail Mail İstemcisi",
@@ -60,37 +68,14 @@
           "desc": "Firmanın cari mutabakat web uygulamasına katkı yaptım: kiracı sınırı, transaction ve loglama düzeltmeleri, yapılandırma temizliği ve erişilebilir, yüksek kontrastlı arayüz yenilemesi."
         }
       }
-    },
-    "tnc": {
-      "company": "TNC Group / Social Office",
-      "program": "Bilgi Teknolojileri Staj Programı",
-      "period": "23. Dönem - 2026",
-      "description": "Social Office tarafından yürütülen Bilgi Teknolojileri Staj Programı kapsamında Python, Excel, AutoCAD ve Blender modüllerini tamamladım. Program boyunca bir Python CLI uygulaması, veri analizi ve dashboard çalışması, teknik AutoCAD çizimi ve Blender ile izometrik 3D oda projesi geliştirdim.",
-      "highlights": {
-        "python": {
-          "title": "Python - CLI To-Do Uygulaması",
-          "desc": "JSON kalıcılığı, dosya I/O, CRUD işlemleri ve girdi doğrulama içeren menü tabanlı bir CLI uygulaması geliştirdim."
-        },
-        "excel": {
-          "title": "Excel - Analiz ve Dashboard",
-          "desc": "Yaklaşık 2890 satırlık veriyi analiz sayfaları, PivotTable, dilimleyiciler, grafikler, dashboard, koşullu formüller ve makro destekli çalışma kitabı ile işledim."
-        },
-        "autocad": {
-          "title": "AutoCAD - Teknik Oda Planı",
-          "desc": "Katmanlar, bloklar, ölçülendirme, tarama ve teknik çizim standartları ile mobilyalı bir oda planı hazırlayıp PDF çıktısı aldım."
-        },
-        "blender": {
-          "title": "Blender - İzometrik 3D Oda",
-          "desc": "Modifier, materyal, ışık, kamera, render ve HDRI kullanarak izometrik bir oda modelledim ve sahneyi kurdum."
-        }
-      }
     }
   },
   "hero": {
     "title": "Muhammet Saraç",
-    "subtitle": "Bilgisayar Mühendisi",
+    "subtitle": "Junior Full-Stack Geliştirici · .NET, React",
     "cv": "Özgeçmiş",
-    "description": "Denizli'de bilgisayar mühendisliği mezunuyum. .NET, PostgreSQL ve React ile backend ağırlıklı web uygulamaları geliştiriyor, kendi ev sunucumda öğrendiklerimin üretim ortamında nasıl çalıştığını deniyorum."
+    "description": "API'den arayüze, backend servisleri ve web arayüzleri geliştiriyorum.",
+    "status": "İş arıyorum · Denizli veya uzaktan"
   },
   "about": {
     "title": "Hakkımda",
@@ -102,7 +87,7 @@
     "coursework": "Aldığım dersler: veri yapıları, algoritmalar, veritabanı yönetimi, işletim sistemleri, yazılım mühendisliği, web teknolojileri, bilgisayar ağları, makine öğrenmesi, yapay zeka, bilgisayar grafikleri ve bulut bilişim.",
     "erasmus": "Erasmus - Maribor Üniversitesi",
     "erasmusDesc": "Şubat 2025 - Temmuz 2025 arasında Erasmus programıyla Maribor Üniversitesi'nde okudum. C++ ile nesne yönelimli programlama yaptım ve 3D animasyon ile 3D grafik üzerine ayrı bir Blender dersi aldım.",
-    "description": "Pamukkale Üniversitesi'nden Ekim 2026'da onur öğrencisi olarak bilgisayar mühendisi mezun oldum. .NET, PostgreSQL ve React ile backend ağırlıklı full-stack geliştirme yapıyorum. Gerçek özellikler geliştireceğim junior yazılım pozisyonlarıyla ilgileniyorum.",
+    "description": "Pamukkale Üniversitesi'nden Ekim 2026'da onur öğrencisi olarak bilgisayar mühendisi mezun oldum. .NET, PostgreSQL ve React ile backend ağırlıklı full-stack geliştirme yapıyorum. Ürüne gerçek katkı vereceğim junior full-stack pozisyonları arıyorum.",
     "interests": "İlgi Alanları",
     "fullstack": "Backend ağırlıklı full-stack geliştirme ile ilgileniyorum. Ölçeklenebilir API'ler, veritabanı tasarımı ve uçtan uca web uygulamaları geliştirme konularında deneyim kazanıyorum.",
     "devops": "Docker ve DevOps araçlarına ilgi duyuyorum. CI/CD süreçleri, konteynerizasyon ve altyapı otomasyonu üzerine çalışıyorum.",
@@ -110,9 +95,10 @@
   },
   "skills": {
     "title": "Yetenekler",
-    "languages": "Programlama Dilleri",
-    "frameworks": "Framework & Teknolojiler",
-    "tools": "Araçlar & Yazılımlar"
+    "languages": "Diller",
+    "backend": "Backend",
+    "frontendMobile": "Frontend ve Mobil",
+    "tools": "Araçlar"
   },
   "projects": {
     "title": "Projeler",
@@ -124,17 +110,15 @@
       "cta": "Detayları sor"
     },
     "backup": {
-      "label": "Staj Projesi",
       "name": "Backup Platform",
-      "desc": "Dosya, PostgreSQL ve SQL Server için Windows ve Linux agent'lı, çok kiracılı yedekleme platformu. Quartz.NET zamanlamalı ve PostgreSQL destekli ASP.NET Core backend, backend'den düzenli olarak iş çeken ve yedekleri yerel, merkezi, SFTP veya Google Drive hedeflerine alan agent'lar, SignalR ile erişilebilirlik ipuçları ve görevler, çalıştırmalar ile geri yüklemeler için React arayüzü.",
-      "destination": "Açık kaynak, stajım sırasında geliştirildi",
+      "desc": "Dosya, PostgreSQL ve SQL Server için Windows ve Linux agent'lı, çok kiracılı (multi-tenant) yedekleme platformu. Quartz.NET zamanlamalı ve PostgreSQL destekli ASP.NET Core backend, backend'den düzenli olarak iş çeken ve yedekleri yerel, merkezi, SFTP veya Google Drive hedeflerine alan agent'lar, SignalR ile erişilebilirlik ipuçları ve görevler, çalıştırmalar ile geri yüklemeler için React arayüzü.",
+      "destination": "GitHub'da kaynak kodu, stajım sırasında geliştirildi",
       "cta": "GitHub'da görüntüle"
     },
     "kaydetmail": {
-      "label": "Staj Projesi",
       "name": "Kaydetmail",
       "desc": "Çevrimdışı öncelikli, çok hesaplı IMAP/SMTP mail istemcisi. PostgreSQL destekli .NET 10 backend postaları senkronize eder, değişiklikleri önce mail sunucusuna uygular ve push bildirimi gönderir; Flutter uygulaması yerel önbellek, arama, etiket, erteleme ve çevrimdışı kuyruklanan işlemler sunar.",
-      "destination": "Açık kaynak, stajım sırasında geliştirildi",
+      "destination": "GitHub'da kaynak kodu, stajım sırasında geliştirildi",
       "cta": "GitHub'da görüntüle"
     },
     "hobby": {
@@ -145,17 +129,15 @@
       "cta": "Detayları sor"
     },
     "wanetra": {
-      "label": "Açık Kaynak",
+      "label": "GitHub'da kaynak kodu",
       "name": "Wanetra",
       "desc": "Ev sunucuları için kendi sunucunuzda barındırabileceğiniz internet ve WAN sağlığı izleme uygulaması. SQLite ve EF Core ile ASP.NET Core backend, React/TypeScript frontend, LibreSpeed uyumlu testler ve Prometheus metrikleri; tek bir Docker container olarak paketlenmiştir.",
-      "destination": "Açık kaynak, aktif geliştirme, son sürüm v0.4.3",
+      "destination": "GitHub'da kaynak kodu, aktif geliştirme, son sürüm v0.4.3",
       "cta": "GitHub'da görüntüle"
     }
   },
   "contact": {
     "title": "İletişim",
-    "email": "E-posta",
-    "phone": "Telefon",
     "instagram": "Instagram",
     "location": "Merkezefendi / Denizli",
     "openToWork": "İş arayışına açık",

@@ -25,7 +25,7 @@ const required = [
   "linkedin.com/in/mtsarac",
   "msarac.me",
   "Wanetra",
-  "Git/GitHub",
+  "Git",
 ];
 
 const forbidden = [/pAMUKKALE/, /000100000/, /\u2014/, /Mtsarac03/, /\(541\)/, /Github\.com/, /Dagitim/, /https?:\/\//];

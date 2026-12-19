@@ -16,16 +16,15 @@ export interface Translations {
     intro: string
     documents: string
     certificate: string
-    referenceLetter: string
-    view: string
-    download: string
-    viewDownload: string
+    more: string
+    less: string
     adm: {
       company: string
       department: string
       period: string
       location: string
       description: string
+      results: string[]
       highlights: {
         inventory: { title: string; desc: string }
         crm: { title: string; desc: string }
@@ -33,16 +32,17 @@ export interface Translations {
         massguard: { title: string; desc: string }
       }
     }
-    tnc: {
+    flap: {
       company: string
-      program: string
+      department: string
       period: string
+      location: string
       description: string
+      results: string[]
       highlights: {
-        python: { title: string; desc: string }
-        excel: { title: string; desc: string }
-        autocad: { title: string; desc: string }
-        blender: { title: string; desc: string }
+        backup: { title: string; desc: string }
+        kaydetmail: { title: string; desc: string }
+        emutabakat: { title: string; desc: string }
       }
     }
   }
@@ -51,6 +51,7 @@ export interface Translations {
     subtitle: string
     cv: string
     description: string
+    status: string
   }
   about: {
     title: string
@@ -71,7 +72,8 @@ export interface Translations {
   skills: {
     title: string
     languages: string
-    frameworks: string
+    backend: string
+    frontendMobile: string
     tools: string
   }
   projects: {
@@ -90,11 +92,28 @@ export interface Translations {
       destination: string
       cta: string
     }
+    backup: {
+      name: string
+      desc: string
+      destination: string
+      cta: string
+    }
+    kaydetmail: {
+      name: string
+      desc: string
+      destination: string
+      cta: string
+    }
+    wanetra: {
+      label: string
+      name: string
+      desc: string
+      destination: string
+      cta: string
+    }
   }
   contact: {
     title: string
-    email: string
-    phone: string
     instagram: string
     location: string
     openToWork: string

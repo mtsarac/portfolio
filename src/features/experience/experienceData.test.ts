@@ -7,20 +7,28 @@ import { experiences, type InternshipExperience } from './experienceData'
 
 const publicDir = fileURLToPath(new URL('../../../public', import.meta.url))
 
-function hasKey(obj: Record<string, unknown>, path: string): boolean {
+function lookup(obj: Record<string, unknown>, path: string): unknown {
   let current: unknown = obj
   for (const key of path.split('.')) {
-    if (!current || typeof current !== 'object' || !(key in current)) return false
+    if (!current || typeof current !== 'object' || !(key in current)) return undefined
     current = (current as Record<string, unknown>)[key]
   }
-  return typeof current === 'string'
+  return current
+}
+
+function hasKey(obj: Record<string, unknown>, path: string): boolean {
+  return typeof lookup(obj, path) === 'string'
+}
+
+function hasList(obj: Record<string, unknown>, path: string): boolean {
+  const value = lookup(obj, path)
+  return Array.isArray(value) && value.length > 0 && value.every((entry) => typeof entry === 'string')
 }
 
 function translationKeysOf(experience: InternshipExperience): string[] {
   return [
     experience.companyKey,
     experience.departmentKey,
-    experience.programKey,
     experience.periodKey,
     experience.locationKey,
     experience.descriptionKey,
@@ -40,6 +48,14 @@ describe('experiences', () => {
       translationKeysOf(experience).flatMap((key) =>
         [tr, en].some((dict) => !hasKey(dict, key)) ? [`${experience.id}: ${key}`] : [],
       ),
+    )
+
+    expect(missing).toEqual([])
+  })
+
+  it('reference a non-empty results list in both languages', () => {
+    const missing = experiences.flatMap((experience) =>
+      [tr, en].some((dict) => !hasList(dict, experience.resultsKey)) ? [`${experience.id}: ${experience.resultsKey}`] : [],
     )
 
     expect(missing).toEqual([])

@@ -18,7 +18,7 @@ function ProjectCard({
   className = '',
 }: {
   projectId: ProjectId
-  label: string
+  label?: string
   title: string
   desc: string
   stack: ProjectStackItem[]
@@ -33,9 +33,11 @@ function ProjectCard({
 
   return (
     <SpotlightCard className={`rounded-lg border-neutral-200 bg-white p-6 shadow-sm dark:border-neutral-700 dark:bg-neutral-800 ${className}`}>
-      <span className="inline-block px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 border border-neutral-300 rounded mb-4 dark:border-neutral-600">
-        {label}
-      </span>
+      {label && (
+        <span className="inline-block px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-neutral-500 border border-neutral-300 rounded mb-4 dark:border-neutral-600">
+          {label}
+        </span>
+      )}
       <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100 mb-2">
         {title}
       </h3>
@@ -86,11 +88,11 @@ export function ProjectsSection() {
   return (
     <Section id="projects" title={t('projects.title')} align="left" width="wide">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
-        {projects.map(({ projectId, i18nKey, stack, href, external }, i) => (
+        {projects.map(({ projectId, i18nKey, labelKey, stack, href, external }, i) => (
           <ProjectCard
             key={projectId}
             projectId={projectId}
-            label={t(`projects.${i18nKey}.label`)}
+            label={labelKey ? t(labelKey) : undefined}
             title={t(`projects.${i18nKey}.name`)}
             desc={t(`projects.${i18nKey}.desc`)}
             stack={stack}

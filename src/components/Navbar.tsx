@@ -4,7 +4,7 @@ import { LangToggle } from '../features/i18n/LangToggle'
 import { ThemeToggle } from '../features/theme/ThemeToggle'
 import { useEffect, useRef, useState } from 'react'
 
-const NAV_ITEMS = ['about', 'experience', 'projects', 'skills', 'contact'] as const
+const NAV_ITEMS = ['projects', 'experience', 'skills', 'about', 'contact'] as const
 
 export function Navbar() {
   const { t } = useI18n()

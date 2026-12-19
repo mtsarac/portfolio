@@ -1,4 +1,4 @@
-export type ExperienceDocumentType = 'certificate' | 'reference' | 'other'
+export type ExperienceDocumentType = 'certificate' | 'other'
 
 export interface ExperienceDocument {
   type: ExperienceDocumentType
@@ -16,15 +16,42 @@ export interface InternshipExperience {
   id: string
   companyKey: string
   departmentKey?: string
-  programKey?: string
   periodKey: string
   locationKey?: string
   descriptionKey: string
+  resultsKey: string
   highlights: ExperienceHighlight[]
   documents: ExperienceDocument[]
 }
 
 export const experiences: InternshipExperience[] = [
+  {
+    id: 'flap',
+    companyKey: 'experience.flap.company',
+    departmentKey: 'experience.flap.department',
+    periodKey: 'experience.flap.period',
+    locationKey: 'experience.flap.location',
+    descriptionKey: 'experience.flap.description',
+    resultsKey: 'experience.flap.results',
+    highlights: [
+      {
+        titleKey: 'experience.flap.highlights.backup.title',
+        descKey: 'experience.flap.highlights.backup.desc',
+        skills: ['ASP.NET Core', 'PostgreSQL', 'Quartz.NET', 'SignalR', 'MSSQL', 'React', 'Docker'],
+      },
+      {
+        titleKey: 'experience.flap.highlights.kaydetmail.title',
+        descKey: 'experience.flap.highlights.kaydetmail.desc',
+        skills: ['.NET 10', 'Flutter', 'PostgreSQL', 'IMAP/SMTP', 'SQLite'],
+      },
+      {
+        titleKey: 'experience.flap.highlights.emutabakat.title',
+        descKey: 'experience.flap.highlights.emutabakat.desc',
+        skills: ['ASP.NET Core', 'React', 'Accessibility'],
+      },
+    ],
+    documents: [],
+  },
   {
     id: 'adm',
     companyKey: 'experience.adm.company',
@@ -32,6 +59,7 @@ export const experiences: InternshipExperience[] = [
     periodKey: 'experience.adm.period',
     locationKey: 'experience.adm.location',
     descriptionKey: 'experience.adm.description',
+    resultsKey: 'experience.adm.results',
     highlights: [
       {
         titleKey: 'experience.adm.highlights.inventory.title',
@@ -59,73 +87,6 @@ export const experiences: InternshipExperience[] = [
         type: 'certificate',
         labelKey: 'experience.certificate',
         href: '/documents/internships/adm/internship-certificate.pdf',
-      },
-    ],
-  },
-  {
-    id: 'flap',
-    companyKey: 'experience.flap.company',
-    departmentKey: 'experience.flap.department',
-    periodKey: 'experience.flap.period',
-    locationKey: 'experience.flap.location',
-    descriptionKey: 'experience.flap.description',
-    highlights: [
-      {
-        titleKey: 'experience.flap.highlights.backup.title',
-        descKey: 'experience.flap.highlights.backup.desc',
-        skills: ['ASP.NET Core', 'PostgreSQL', 'Quartz.NET', 'SignalR', 'MSSQL', 'React', 'Docker'],
-      },
-      {
-        titleKey: 'experience.flap.highlights.kaydetmail.title',
-        descKey: 'experience.flap.highlights.kaydetmail.desc',
-        skills: ['.NET 10', 'Flutter', 'PostgreSQL', 'IMAP/SMTP', 'SQLite'],
-      },
-      {
-        titleKey: 'experience.flap.highlights.emutabakat.title',
-        descKey: 'experience.flap.highlights.emutabakat.desc',
-        skills: ['ASP.NET Core', 'React', 'Accessibility'],
-      },
-    ],
-    documents: [],
-  },
-  {
-    id: 'tnc',
-    companyKey: 'experience.tnc.company',
-    programKey: 'experience.tnc.program',
-    periodKey: 'experience.tnc.period',
-    descriptionKey: 'experience.tnc.description',
-    highlights: [
-      {
-        titleKey: 'experience.tnc.highlights.python.title',
-        descKey: 'experience.tnc.highlights.python.desc',
-        skills: ['Python', 'JSON'],
-      },
-      {
-        titleKey: 'experience.tnc.highlights.excel.title',
-        descKey: 'experience.tnc.highlights.excel.desc',
-        skills: ['Excel', 'PivotTable', 'Dashboard', 'Data Analysis'],
-      },
-      {
-        titleKey: 'experience.tnc.highlights.autocad.title',
-        descKey: 'experience.tnc.highlights.autocad.desc',
-        skills: ['AutoCAD'],
-      },
-      {
-        titleKey: 'experience.tnc.highlights.blender.title',
-        descKey: 'experience.tnc.highlights.blender.desc',
-        skills: ['Blender', '3D Modeling'],
-      },
-    ],
-    documents: [
-      {
-        type: 'certificate',
-        labelKey: 'experience.certificate',
-        href: '/documents/internships/tnc/certificate.pdf',
-      },
-      {
-        type: 'reference',
-        labelKey: 'experience.referenceLetter',
-        href: '/documents/internships/tnc/reference-letter.pdf',
       },
     ],
   },

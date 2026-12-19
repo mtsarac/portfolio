@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { FaRegCalendar, FaLocationDot, FaRegFileLines } from 'react-icons/fa6'
 import { useI18n } from '../../hooks/useI18n'
 import { useLogger } from '../../hooks/useLogger'
@@ -9,14 +10,14 @@ interface ExperienceCardProps {
 }
 
 export function ExperienceCard({ experience }: ExperienceCardProps) {
-  const { t, lang } = useI18n()
+  const { t, tList, lang } = useI18n()
   const { logger } = useLogger()
+  const [more, setMore] = useState(false)
 
-  const handleDocClick = (action: 'view' | 'download', documentType: string) => {
+  const handleDocClick = (documentType: string) => {
     logger.logEvent('experience_document_click', {
       experienceId: experience.id,
       documentType,
-      action,
       lang,
     })
   }
@@ -25,7 +26,6 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
 
   return (
     <SpotlightCard className="rounded-lg border-neutral-200 bg-white p-6 shadow-sm md:p-7 dark:border-neutral-800 dark:bg-neutral-900/50">
-      {/* Header */}
       <div className="mb-4">
         <h3 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
           {t(experience.companyKey)}
@@ -33,11 +33,6 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
         {experience.departmentKey && (
           <p className="mt-1 text-sm text-slate-600 dark:text-neutral-400">
             {t(experience.departmentKey)}
-          </p>
-        )}
-        {experience.programKey && (
-          <p className="mt-1 text-sm text-slate-600 dark:text-neutral-400">
-            {t(experience.programKey)}
           </p>
         )}
         <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-neutral-500">
@@ -57,12 +52,30 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
         </div>
       </div>
 
-      {/* Description */}
-      <p className="text-sm leading-relaxed text-slate-600 dark:text-neutral-400">
-        {t(experience.descriptionKey)}
-      </p>
+      <ul role="list" className="space-y-2 text-sm leading-relaxed text-slate-600 dark:text-neutral-400">
+        {tList(experience.resultsKey).map((result) => (
+          <li key={result} className="flex gap-2">
+            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-400 dark:bg-neutral-500" aria-hidden="true" />
+            {result}
+          </li>
+        ))}
+      </ul>
 
-      {/* Highlights */}
+      <button
+        type="button"
+        onClick={() => setMore(!more)}
+        aria-expanded={more}
+        className="mt-3 text-xs font-medium text-slate-600 underline-offset-2 hover:underline dark:text-neutral-400"
+      >
+        {t(more ? 'experience.less' : 'experience.more')}
+      </button>
+
+      {more && (
+        <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-neutral-400">
+          {t(experience.descriptionKey)}
+        </p>
+      )}
+
       <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         {experience.highlights.map((item) => (
           <div
@@ -91,7 +104,6 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
         ))}
       </div>
 
-      {/* Documents - data-driven, visually secondary */}
       {hasDocuments && (
         <div className="mt-6 border-t border-slate-200 pt-4 dark:border-neutral-800">
           <h4 className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-neutral-500">
@@ -107,30 +119,16 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
                 <span className="text-sm font-medium text-slate-700 dark:text-neutral-300">
                   {t(doc.labelKey)}
                 </span>
-                <span className="flex items-center gap-3">
-                  <a
-                    href={doc.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => handleDocClick('view', doc.type)}
-                    className="text-xs font-medium text-slate-600 underline-offset-2 hover:underline dark:text-neutral-400"
-                    aria-label={`${t(doc.labelKey)} - ${t('experience.view')}`}
-                  >
-                    {t('experience.view')}
-                  </a>
-                  <span className="text-slate-300 dark:text-neutral-600" aria-hidden="true">
-                    |
-                  </span>
-                  <a
-                    href={doc.href}
-                    download
-                    onClick={() => handleDocClick('download', doc.type)}
-                    className="text-xs font-medium text-slate-600 underline-offset-2 hover:underline dark:text-neutral-400"
-                    aria-label={`${t(doc.labelKey)} - ${t('experience.download')}`}
-                  >
-                    {t('experience.download')}
-                  </a>
-                </span>
+                <a
+                  href={doc.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => handleDocClick(doc.type)}
+                  className="text-xs font-medium text-slate-600 underline-offset-2 hover:underline dark:text-neutral-400"
+                  aria-label={`${t(doc.labelKey)} - PDF`}
+                >
+                  PDF
+                </a>
               </li>
             ))}
           </ul>
