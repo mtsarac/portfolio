@@ -1,6 +1,7 @@
 import { useI18n } from '../hooks/useI18n'
 import { useLogger } from '../hooks/useLogger'
 import { useHashRoute } from '../hooks/useHashRoute'
+import { pathFor } from '../features/routing/siteRoutes'
 import { LangToggle } from '../features/i18n/LangToggle'
 import { ThemeToggle } from '../features/theme/ThemeToggle'
 import { useEffect, useRef, useState } from 'react'
@@ -8,9 +9,10 @@ import { useEffect, useRef, useState } from 'react'
 const NAV_ITEMS = ['projects', 'experience', 'skills', 'about', 'contact'] as const
 
 export function Navbar() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const { logger } = useLogger()
   const hash = useHashRoute()
+  const homePath = pathFor(lang, 'home')
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
@@ -67,7 +69,7 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-        <a href="#hero" className="text-lg font-semibold text-neutral-900 dark:text-neutral-100" onClick={close}>
+        <a href={`${homePath}#hero`} className="text-lg font-semibold text-neutral-900 dark:text-neutral-100" onClick={close}>
           MS
         </a>
 
@@ -75,7 +77,7 @@ export function Navbar() {
           {NAV_ITEMS.map((item) => (
             <a
               key={item}
-              href={`#${item}`}
+              href={`${homePath}#${item}`}
               onClick={() => logger.logEvent('nav_click', { section: item })}
               className={`text-sm transition-colors ${
                 activeSection === item
@@ -112,7 +114,7 @@ export function Navbar() {
             {NAV_ITEMS.map((item) => (
               <a
                 key={item}
-                href={`#${item}`}
+                href={`${homePath}#${item}`}
                 onClick={() => { logger.logEvent('nav_click', { section: item }); close() }}
               className={`text-sm transition-colors ${
                 activeSection === item

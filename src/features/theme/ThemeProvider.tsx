@@ -1,39 +1,47 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useSyncExternalStore, type ReactNode } from 'react'
 import type { ResolvedTheme, ThemeChoice } from '../../types'
 import { ThemeContext } from './ThemeContext'
 
 const STORAGE_KEY = 'portfolio_theme'
+const CHANGE_EVENT = 'portfolio-theme-change'
+const DARK_QUERY = '(prefers-color-scheme: dark)'
 
-function resolveTheme(choice: ThemeChoice): ResolvedTheme {
-  if (choice !== 'system') return choice
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
-
-function getStored(): ThemeChoice {
+function readChoice(): ThemeChoice {
   const stored = localStorage.getItem(STORAGE_KEY)
   if (stored === 'light' || stored === 'dark' || stored === 'system') return stored
   return 'system'
 }
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [choice, setChoice] = useState<ThemeChoice>(getStored)
-  const [resolved, setResolved] = useState<ResolvedTheme>(() => resolveTheme(getStored()))
+function subscribeChoice(onChange: () => void): () => void {
+  window.addEventListener('storage', onChange)
+  window.addEventListener(CHANGE_EVENT, onChange)
+  return () => {
+    window.removeEventListener('storage', onChange)
+    window.removeEventListener(CHANGE_EVENT, onChange)
+  }
+}
 
-  useEffect(() => {
-    const update = () => setResolved(resolveTheme(choice))
-    update()
-    const mq = window.matchMedia('(prefers-color-scheme: dark)')
-    mq.addEventListener('change', update)
-    return () => mq.removeEventListener('change', update)
-  }, [choice])
+function subscribeColorScheme(onChange: () => void): () => void {
+  const query = window.matchMedia(DARK_QUERY)
+  return () => query.removeEventListener('change', onChange)
+}
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const choice = useSyncExternalStore<ThemeChoice>(subscribeChoice, readChoice, () => 'system')
+  const prefersDark = useSyncExternalStore(
+    subscribeColorScheme,
+    () => window.matchMedia(DARK_QUERY).matches,
+    () => false,
+  )
+  const resolved: ResolvedTheme = choice === 'system' ? (prefersDark ? 'dark' : 'light') : choice
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', resolved === 'dark')
   }, [resolved])
 
   const setTheme = useCallback((next: ThemeChoice) => {
-    setChoice(next)
     localStorage.setItem(STORAGE_KEY, next)
+    window.dispatchEvent(new Event(CHANGE_EVENT))
   }, [])
 
   return (

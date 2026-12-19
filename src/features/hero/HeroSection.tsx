@@ -1,4 +1,5 @@
 import AnimatedContent from "../../components/AnimatedContent";
+import { useHydrated } from "../../hooks/useHydrated";
 import { useI18n } from "../../hooks/useI18n";
 import { useLogger } from "../../hooks/useLogger";
 import { cvFiles } from "./cvFiles";
@@ -28,7 +29,8 @@ export function HeroSection() {
   const { t, lang } = useI18n();
   const { logger } = useLogger();
   const cvHref = cvFiles[lang];
-  const variant = new URLSearchParams(window.location.search).get("hero") === "terminal" ? "terminal" : "portrait";
+  const hydrated = useHydrated();
+  const variant = hydrated && new URLSearchParams(window.location.search).get("hero") === "terminal" ? "terminal" : "portrait";
 
   return (
     <section id="hero" className="scroll-mt-16 px-4">

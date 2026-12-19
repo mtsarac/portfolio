@@ -4,6 +4,7 @@ import { useLogger } from '../../hooks/useLogger'
 import { Section } from '../../components/Section'
 import SpotlightCard from '../../components/SpotlightCard'
 import { projects, type ProjectId, type ProjectStackItem } from './projectsData'
+import { pathFor } from '../routing/siteRoutes'
 
 function ProjectCard({
   projectId,
@@ -15,7 +16,7 @@ function ProjectCard({
   cta,
   href = '#contact',
   external = false,
-  caseStudyHref,
+  caseStudy,
   className = '',
 }: {
   projectId: ProjectId
@@ -27,11 +28,12 @@ function ProjectCard({
   cta: string
   href?: string
   external?: boolean
-  caseStudyHref?: string
+  caseStudy?: boolean
   className?: string
 }) {
   const { t, lang } = useI18n()
   const { logger } = useLogger()
+  const caseStudyHref = caseStudy ? pathFor(lang, 'case-study') : undefined
 
   return (
     <SpotlightCard className={`rounded-lg border-neutral-200 bg-white p-6 shadow-sm dark:border-neutral-700 dark:bg-neutral-800 ${className}`}>
@@ -107,7 +109,7 @@ export function ProjectsSection() {
   return (
     <Section id="projects" title={t("projects.title")}>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
-        {projects.map(({ projectId, i18nKey, labelKey, stack, href, external, caseStudyHref }, i) => (
+        {projects.map(({ projectId, i18nKey, labelKey, stack, href, external, caseStudy }, i) => (
           <ProjectCard
             key={projectId}
             projectId={projectId}
@@ -119,7 +121,7 @@ export function ProjectsSection() {
             cta={t(`projects.${i18nKey}.cta`)}
             href={href}
             external={external}
-            caseStudyHref={caseStudyHref}
+            caseStudy={caseStudy}
             className={i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'}
           />
         ))}
