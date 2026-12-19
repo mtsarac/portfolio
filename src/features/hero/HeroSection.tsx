@@ -33,8 +33,8 @@ export function HeroSection() {
   return (
     <section id="hero" className="scroll-mt-16 px-4">
       <AnimatedContent distance={40} duration={0.7} threshold={0.12} className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-5xl items-center py-16">
-        <div className="grid w-full items-center gap-12 lg:grid-cols-[minmax(0,1fr)_24rem]">
-          <div className="text-left">
+        <div className="grid w-full items-center gap-12 lg:grid-cols-[minmax(0,1fr)_24rem] lg:grid-rows-[auto_auto]">
+          <div className="text-left lg:col-start-1 lg:row-start-1">
             <h1 className="text-5xl sm:text-6xl font-bold mb-4 text-neutral-900 dark:text-neutral-100">
               {t("hero.title")}
             </h1>
@@ -65,8 +65,12 @@ export function HeroSection() {
               </a>
             </div>
           </div>
-          <div className="flex flex-col items-start gap-6">
-            {variant === "portrait" && <Portrait />}
+          {variant === "portrait" && (
+            <div className="flex justify-start lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:items-center lg:justify-center">
+              <Portrait />
+            </div>
+          )}
+          <div className="lg:col-start-1 lg:row-start-2">
             <Terminal />
           </div>
         </div>
