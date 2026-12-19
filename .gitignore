@@ -56,3 +56,6 @@ docs/superpowers/specs/
 
 # Local-only assets (untracked, stays on disk)
 public/myself_backup.jpg
+
+# SSR prerender output
+.ssr

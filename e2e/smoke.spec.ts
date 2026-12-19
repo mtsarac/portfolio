@@ -1,4 +1,4 @@
-import { test, expect, type Locator } from '@playwright/test'
+import { test, expect, type Locator, type Page } from '@playwright/test'
 
 const SECTION_IDS = ['hero', 'projects', 'experience', 'skills', 'about', 'contact']
 
@@ -61,7 +61,7 @@ test('a malformed URL hash does not crash the page', async ({ page }) => {
 test('opens the Backup Platform case study and returns to projects', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: /case study/i }).click()
-  await expect(page).toHaveURL(/#\/case-study\/backup-platform$/)
+  await expect(page).toHaveURL(/\/case-study\/backup-platform\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Backup Platform')
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
   await page.getByRole('link', { name: 'Projects' }).first().click()
@@ -86,7 +86,7 @@ test('terminal Tab leaves the input when there is nothing to complete', async ({
   await expect(input).not.toBeFocused()
 })
 
-test('terminal output follows the language toggle', async ({ page }) => {
+test('language toggle opens the Turkish URL with Turkish terminal output', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   const input = page.locator('#terminal-input')
@@ -96,15 +96,90 @@ test('terminal output follows the language toggle', async ({ page }) => {
   await input.press('Enter')
   await expect(log).toContainText('Junior Full-Stack Developer')
 
-  await page.getByRole('button', { name: /Türkçeye geç/ }).click()
-  await expect(log).toContainText('Junior Full-Stack Geliştirici')
+  await page.getByRole('link', { name: /Türkçeye geç/ }).click()
+  await expect(page).toHaveURL(/\/tr\/$/)
 
-  await input.fill('help')
-  await input.press('Enter')
-  await expect(log).toContainText('komutları listele')
+  const turkishInput = page.locator('#terminal-input')
+  await turkishInput.fill('help')
+  await turkishInput.press('Enter')
+  await expect(page.getByRole('log')).toContainText('komutları listele')
 })
 
-test('case study opens directly from its hash', async ({ page }) => {
+test('case study opens directly from its URL', async ({ page }) => {
+  await page.goto('/case-study/backup-platform/')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Backup Platform')
+})
+
+test('serves prerendered HTML for each language without running JavaScript', async ({ request }) => {
+  const english = await (await request.get('/')).text()
+  const turkish = await (await request.get('/tr/')).text()
+  const turkishCaseStudy = await (await request.get('/tr/case-study/backup-platform/')).text()
+
+  expect(english).toContain('<html lang="en">')
+  expect(english).toContain('I build backend services and web interfaces')
+  expect(english).toContain('>Projects<')
+  expect(english).toContain('content="https://msarac.me/og/portfolio-en.png"')
+  expect(english).not.toContain('<div id="root"></div>')
+
+  expect(turkish).toContain('<html lang="tr">')
+  expect(turkish).toContain('backend servisleri ve web arayüzleri')
+  expect(turkish).toContain('>Projeler<')
+  expect(turkish).toContain('content="https://msarac.me/og/portfolio-tr.png"')
+  expect(turkish).not.toContain('<div id="root"></div>')
+
+  expect(turkishCaseStudy).toContain('<html lang="tr">')
+  expect(turkishCaseStudy).toContain('Backup Platform')
+  expect(turkishCaseStudy).not.toContain('<div id="root"></div>')
+})
+
+async function holdBundle(page: Page): Promise<() => void> {
+  let release = () => {}
+  const gate = new Promise<void>((resolve) => { release = resolve })
+  await page.route('**/assets/*.js', async (route) => {
+    await gate
+    await route.continue()
+  })
+  return release
+}
+
+for (const path of ['/', '/tr/']) {
+  test(`reuses the prerendered h1 when the bundle runs on ${path}`, async ({ page }) => {
+    const release = await holdBundle(page)
+    await page.goto(path, { waitUntil: 'commit' })
+    const heading = page.locator('#hero h1')
+    await heading.waitFor()
+    await heading.evaluate((element) => element.setAttribute('data-prerendered', 'true'))
+    release()
+    await page.waitForLoadState('load')
+    await expect(page.locator('#hero h1')).toHaveAttribute('data-prerendered', 'true')
+  })
+}
+
+test('renders an unknown Turkish path without a hydration error', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  await page.goto('/tr/unknown')
+  await expect(page.locator('#hero h1')).toBeVisible()
+  expect(errors.filter((text) => /hydrat/i.test(text))).toEqual([])
+})
+
+test('keeps the hash when redirecting / to /tr/', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('portfolio_lang', 'tr'))
+  await page.goto('/#projects')
+  await expect(page).toHaveURL(/\/tr\/#projects$/)
+})
+
+test('keeps search and hash when redirecting / to /tr/', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('portfolio_lang', 'tr'))
+  await page.goto('/?utm_source=x#contact')
+  await expect(page).toHaveURL(/\/tr\/\?utm_source=x#contact$/)
+})
+
+test('sends a legacy case study hash to the Turkish page when Turkish is remembered', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('portfolio_lang', 'tr'))
   await page.goto('/#/case-study/backup-platform')
+  await expect(page).toHaveURL(/\/tr\/case-study\/backup-platform\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Backup Platform')
 })

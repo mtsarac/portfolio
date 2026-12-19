@@ -34,10 +34,10 @@ Deploy config (Dockerfile, nginx, compose files) lives at the repo root.
 
 - **Providers**: nested in `src/App.tsx`. Read it for the current order.
 - **State**: Context + Provider only, no external state library. Persisted keys are prefixed `portfolio_`.
-- **Routing**: none. Hash anchors on one page; the server falls back to `index.html`.
+- **Routing**: URL paths carry language and page (`/`, `/tr/`, `/case-study/backup-platform/`, `/tr/case-study/backup-platform/`), built by `src/features/routing/siteRoutes.ts`; section anchors stay hash links. The server returns the fallback page with a 404 status for unknown paths.
 - **Content**: section text comes from the translations JSON; data-driven lists (e.g. experience) live in a data file next to their component. Add entries to the data, not the component.
 - **Analytics**: tracker is served first-party and managed outside this repo. This project only consumes `VITE_*` build args. Never call the tracker global directly; use `useLogger()`.
-- **Theme**: `ThemeProvider` toggles the `.dark` class; an inline script in `index.html` sets it before first paint.
+- **Theme**: `ThemeProvider` toggles the `.dark` class; `public/theme-init.js` sets it before first paint.
 
 ## Git workflow
 
@@ -66,7 +66,7 @@ Deploy config (Dockerfile, nginx, compose files) lives at the repo root.
 - No em dash (`—`) in source, translations, or docs
 - No `Co-authored-by` or `Contributors` lines in commits
 - Tests cover invariants only (translation key parity, data links); no snapshot or wording tests
-- Do not force `.dark` in `main.tsx`; the theme comes from the inline script and `ThemeProvider`
+- Do not force `.dark` in `main.tsx`; the theme comes from `theme-init.js` and `ThemeProvider`
 - No per-scroll or per-mousemove values in React state; use refs, `transform`, or CSS variables
 
 ## Gotchas
@@ -77,4 +77,4 @@ Deploy config (Dockerfile, nginx, compose files) lives at the repo root.
 - Motion must respect `prefers-reduced-motion`: a global rule in `index.css` covers CSS, `AnimatedContent` and `ClickSpark` handle JS.
 - `AnimatedContent` is visible by default and hidden in a layout effect, so content stays visible without JS.
 - Decorative tag lists use `<ul role="list">`; decorative icons use `aria-hidden`.
-- SEO files: canonical in `index.html`, `public/robots.txt`, `public/sitemap.xml`. Update them when the site URL or pages change.
+- SEO: `scripts/prerender.mjs` writes the per-page head (canonical, hreflang, Open Graph, JSON-LD) and `sitemap.xml`; `public/robots.txt` is static. Update them when the site URL or pages change.

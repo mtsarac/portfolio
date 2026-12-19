@@ -16,12 +16,13 @@ import { useScrollDepth } from './hooks/useScrollDepth'
 import { useEngagementTime } from './hooks/useEngagementTime'
 import { useHashRoute } from './hooks/useHashRoute'
 import { BackupPlatformCaseStudy } from './features/case-study'
+import { routeFromPath, type SiteRoute } from './features/routing/siteRoutes'
 
-function AppContent() {
+function AppContent({ route }: { route: SiteRoute }) {
   const { logger } = useLogger()
   const { resolved } = useTheme()
   const hash = useHashRoute()
-  const showingCaseStudy = hash === '#/case-study/backup-platform'
+  const showingCaseStudy = route.page === 'case-study'
 
   useScrollDepth(logger)
   useEngagementTime(logger)
@@ -72,12 +73,14 @@ function AppContent() {
   )
 }
 
-function App() {
+function App({ path }: { path?: string }) {
+  const route = routeFromPath(path ?? window.location.pathname)
+
   return (
-    <I18nProvider>
+    <I18nProvider lang={route.lang} page={route.page}>
       <ThemeProvider>
         <LoggingProvider>
-          <AppContent />
+          <AppContent route={route} />
         </LoggingProvider>
       </ThemeProvider>
     </I18nProvider>

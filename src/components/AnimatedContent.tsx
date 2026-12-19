@@ -1,8 +1,10 @@
-import { useRef, useLayoutEffect, type ReactNode, type HTMLAttributes } from 'react'
+import { useEffect, useRef, useLayoutEffect, type ReactNode, type HTMLAttributes } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 interface AnimatedContentProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode
@@ -36,7 +38,7 @@ function AnimatedContent({
 }: AnimatedContentProps) {
   const ref = useRef<HTMLDivElement>(null)
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const el = ref.current
     if (!el) return
 

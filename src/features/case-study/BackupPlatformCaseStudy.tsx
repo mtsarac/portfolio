@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useI18n } from '../../hooks/useI18n'
 import { backupPlatformCaseStudy, type ArchitectureEdge } from './caseStudyData'
+import { pathFor } from '../routing/siteRoutes'
 
 function RichText({ text }: { text: string }) {
   return (
@@ -67,7 +68,7 @@ export function BackupPlatformCaseStudy() {
     <article className="px-4 py-16">
       <div className="mx-auto max-w-3xl">
         <a
-          href="#projects"
+          href={`${pathFor(lang, 'home')}#projects`}
           className="inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline dark:text-brand-light"
         >
           <span aria-hidden="true">←</span>

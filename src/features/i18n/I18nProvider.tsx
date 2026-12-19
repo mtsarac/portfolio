@@ -1,5 +1,6 @@
-import { useState, useEffect, type ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import type { Language, Translations } from '../../types'
+import type { SitePage } from '../routing/siteRoutes'
 import tr from './translations/tr.json'
 import en from './translations/en.json'
 import { I18nContext } from './I18nContext'
@@ -24,19 +25,7 @@ function getValue(obj: Record<string, unknown>, path: string): string {
   return typeof value === 'string' ? value : path
 }
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Language>(() => {
-    const stored = localStorage.getItem('portfolio_lang')
-    if (stored === 'tr' || stored === 'en') return stored
-    return navigator.language.startsWith('tr') ? 'tr' : 'en'
-  })
-
-  const toggleLang = () => {
-    const next = lang === 'tr' ? 'en' : 'tr'
-    setLang(next)
-    localStorage.setItem('portfolio_lang', next)
-  }
-
+export function I18nProvider({ children, lang, page }: { children: ReactNode; lang: Language; page: SitePage }) {
   const t = (path: string) => getValue(translations[lang] as unknown as Record<string, unknown>, path)
 
   const tList = (path: string) => {
@@ -46,16 +35,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    const description = getValue(translations[lang] as unknown as Record<string, unknown>, 'meta.description')
-    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
-      document.querySelector(selector)?.setAttribute('content', description)
-    }
-    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', lang === 'tr' ? 'tr_TR' : 'en_US')
-    document.querySelector('meta[property="og:locale:alternate"]')?.setAttribute('content', lang === 'tr' ? 'en_US' : 'tr_TR')
   }, [lang])
 
   return (
-    <I18nContext.Provider value={{ lang, t, tList, toggleLang }}>
+    <I18nContext.Provider value={{ lang, page, t, tList }}>
       {children}
     </I18nContext.Provider>
   )
