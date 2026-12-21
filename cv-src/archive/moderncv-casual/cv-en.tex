@@ -5,7 +5,7 @@
 \moderncvstyle{casual}
 \moderncvcolor{blue}
 \renewcommand*{\namefont}{\fontsize{22}{24}\mdseries\upshape}
-\usepackage[left=16mm,right=16mm,top=10mm,bottom=26mm,footskip=12mm]{geometry}
+\usepackage[left=14mm,right=14mm,top=8mm,bottom=18mm,footskip=10mm]{geometry}
 \setlength{\hintscolumnwidth}{28mm}
 \AtEndPreamble{\hypersetup{colorlinks=true,urlcolor=color1,linkcolor=color1,pdftitle={Muhammet Saraç - CV},pdfauthor={Muhammet Saraç}}}
 \name{Muhammet}{Saraç}
@@ -13,45 +13,42 @@
 \address{Merkezefendi/Denizli}{}
 \phone[mobile]{+90 541 614 8690}
 \email{mtsarac03@gmail.com}
-\extrainfo{\href{https://github.com/mtsarac}{github.com/mtsarac} \textbar{} \href{https://linkedin.com/in/mtsarac}{linkedin.com/in/mtsarac} \textbar{} \href{https://msarac.me}{msarac.me}}
+\extrainfo{\href{https://github.com/mtsarac}{\mbox{github.com/mtsarac}} \textbar{} \href{https://linkedin.com/in/mtsarac}{\mbox{linkedin.com/in/mtsarac}} \textbar{} \href{https://msarac.me}{\mbox{msarac.me}}}
 \nopagenumbers{}
 \begin{document}
 \makecvtitle
 \vspace{-4mm}
 \section{Summary}
-\cvitem{}{Computer engineering graduate (Pamukkale University, October 2026, GPA 3.34/4.00, honor student) building backend-heavy web applications with .NET, PostgreSQL and React. Built a multi-tenant backup platform and an offline-first mail client during a software internship. Seeking junior software developer roles.}
+\cvitem{}{Junior software developer and IT support candidate working with C\#/.NET, PostgreSQL, React, Linux and Docker. During internships at FLAP Yazılım and ADM Elektrik Dağıtım I built a multi-tenant backup platform, an offline-first mail client and a PostgreSQL database for IT inventory, and I built Wanetra, a self-hosted internet and WAN health monitor. Seeking junior software developer or IT support roles.}
 \section{Experience}
-\cventry{Jul – Aug 2026}{IT Intern, Denizli}{ADM Elektrik Dağıtım}{}{}{\begin{itemize}
-\item Built a complete PostgreSQL database for IT inventory and stock.
-\item Completed customer request case study: scope, requirements, wireframes, React prototype.
-\item Reviewed SAP, Jira and Qlik workflows.
-\item References available on request.
-\end{itemize}}
 \cventry{Sep – Oct 2026}{Software Intern, Denizli}{FLAP Yazılım}{}{}{\begin{itemize}
-\item Built a backup platform for files, PostgreSQL and SQL Server: multi-tenant ASP.NET Core API, Windows and Linux agents, React UI.
-\item Built offline-first IMAP/SMTP mail client: .NET 10 + PostgreSQL backend, Flutter app.
-\item Small contribution to E-Mutabakat reconciliation web app: backend fixes, accessible UI.
-\item References available on request.
+\item Developed a multi-tenant backup platform for files, PostgreSQL and SQL Server: ASP.NET Core API with Quartz.NET scheduling and SignalR live status, Windows and Linux agents, React UI.
+\item Developed Kaydetmail, an offline-first IMAP/SMTP mail client with a .NET 10 + PostgreSQL backend and a Flutter app.
+\item Fixed backend defects and improved UI accessibility in the E-Mutabakat reconciliation web app.
+\end{itemize}}
+\cventry{Jul – Aug 2026}{IT Intern, Denizli}{ADM Elektrik Dağıtım}{}{}{\begin{itemize}
+\item Designed and built a PostgreSQL database for IT inventory and warehouse stock with 8 tables, 10+ triggers and 10 functions.
+\item Wrote a requirements case study for a customer request covering scope, requirements and wireframes, and built a React + TypeScript prototype.
+\item Analysed SAP ABAP transport, Jira and Qlik workflows.
 \end{itemize}}
 \section{Projects}
 \cvitem{}{\textbf{Adrenal Anomaly Detection System} -- Thesis project. NestJS + PostgreSQL + JWT backend and React Native MRI/AI app. Private, details on request.}
-\cvitem{}{\textbf{Backup Platform} -- Multi-tenant backup for files, PostgreSQL and SQL Server with Windows and Linux agents. Source on GitHub: \href{https://github.com/mtsarac/backup-platform}{backup-platform}}
-\cvitem{}{\textbf{Kaydetmail} -- Offline-first IMAP/SMTP client: .NET 10 + PostgreSQL backend, Flutter app. Source on GitHub: \href{https://github.com/mtsarac/kaydetmail-mono}{kaydetmail-mono}}
-\cvitem{}{\textbf{Wanetra} -- Self-hosted internet and WAN health monitor: ASP.NET Core, React, SQLite, Docker. Source on GitHub: \href{https://github.com/mtsarac/Wanetra}{Wanetra}}
+\cvitem{}{\textbf{Backup Platform} -- Open-source, self-hostable version of the multi-tenant backup system: files, PostgreSQL, SQL Server; Windows and Linux agents. \href{https://github.com/mtsarac/backup-platform}{\mbox{github.com/mtsarac/backup-platform}}}
+\cvitem{}{\textbf{Kaydetmail} -- Source of the offline-first IMAP/SMTP client: .NET 10 + PostgreSQL backend, Flutter app. \href{https://github.com/mtsarac/kaydetmail-mono}{\mbox{github.com/mtsarac/kaydetmail-mono}}}
+\cvitem{}{\textbf{Wanetra} -- Self-hosted internet and WAN health monitor: ASP.NET Core, React, SQLite, Docker. \href{https://github.com/mtsarac/Wanetra}{\mbox{github.com/mtsarac/Wanetra}}}
 \section{Education}
 \cventry{2022 – 2026}{BSc Computer Engineering}{Pamukkale University}{}{GPA: 3.34 | Honor Student}{\begin{itemize}
-\item Data structures, algorithms, databases, operating systems.
-\item Software engineering, web technologies, computer networks.
-\item Machine learning, AI, computer graphics, cloud computing.
+\item Relevant courses: databases, data structures and algorithms, operating systems, computer networks, cloud computing, software engineering.
 \end{itemize}}
 \cventry{Feb – Jul 2025}{Erasmus}{University of Maribor}{}{}{\begin{itemize}
-\item Erasmus exchange, OOP with C++.
-\item 3D animation and graphics with Blender.
+\item Erasmus exchange, object-oriented programming with C++, 3D animation and graphics with Blender.
 \end{itemize}}
 \section{Skills}
-\cvitem{Languages}{C\#, TypeScript, SQL, HTML, CSS}
-\cvitem{Backend}{.NET (ASP.NET Core), PostgreSQL, SQL Server}
-\cvitem{Frontend and Mobile}{React, React Native, Flutter}
-\cvitem{Tools}{Docker, Git, Linux}
+\cvitem{Languages}{C\#, SQL, TypeScript, Python}
+\cvitem{Backend}{ASP.NET Core, EF Core, NestJS, REST APIs}
+\cvitem{Frontend and Mobile}{React, Flutter, React Native}
+\cvitem{Databases}{PostgreSQL, MS SQL Server, SQLite}
+\cvitem{Tools and IT}{Git/GitHub, Docker, Linux, network monitoring}
+\cvitem{Spoken languages}{Turkish (native), English (C1)}
 \cvitem{Languages}{English (C1)}
 \end{document}

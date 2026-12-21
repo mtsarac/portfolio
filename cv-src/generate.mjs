@@ -125,46 +125,37 @@ const modern = (c) =>
   page(
     c,
     `
-body { display: flex; font-size: 10.2pt; line-height: 1.34; }
-aside { width: 58mm; height: 297mm; background: #e6eef8; padding: 14mm 6mm; }
-aside h1 { font-size: 20pt; line-height: 1.05; color: #0f2a5c; }
-aside .sub { color: #3a5a9a; font-size: 10pt; margin: 2mm 0 6mm; }
-aside h2 { font-size: 8.8pt; letter-spacing: 0.18em; text-transform: uppercase; color: #0f2a5c; border-bottom: 0.25mm solid #b9c7dc; padding-bottom: 1mm; margin: 5mm 0 2.5mm; }
-aside li { margin-bottom: 1.2mm; font-size: 9pt; word-break: break-word; }
-aside li a { color: #0b4fa8; text-decoration: underline; }
-aside h4 { font-size: 9pt; margin: 2.5mm 0 1mm; }
-aside .skills li { padding-left: 3mm; position: relative; margin-bottom: 0.6mm; }
-aside .skills li::before { content: "•"; position: absolute; left: 0; }
-main { flex: 1; padding: 12mm 12mm 0 10mm; }
-main h2 { font-size: 10.2pt; letter-spacing: 0.15em; text-transform: uppercase; color: #0f2a5c; border-bottom: 0.5mm solid #0f2a5c; padding-bottom: 0.8mm; margin: 0 0 2.2mm; }
-main section { margin-bottom: 4.2mm; }
+body { padding: 12mm 14mm; font-size: 10.3pt; line-height: 1.36; }
+header { border-bottom: 0.5mm solid #0f2a5c; padding-bottom: 2.5mm; margin-bottom: 2mm; }
+h1 { font-size: 22pt; line-height: 1.05; color: #0f2a5c; }
+.sub { color: #3a5a9a; font-size: 10pt; margin-top: 1mm; }
+.contact { margin-top: 2mm; font-size: 8.8pt; color: #333; }
+.contact a { color: #0b4fa8; text-decoration: underline; }
+h2 { font-size: 9.8pt; text-transform: uppercase; color: #0f2a5c; border-bottom: 0.35mm solid #0f2a5c; padding-bottom: 0.6mm; margin: 3.4mm 0 1.8mm; }
 .row { display: flex; justify-content: space-between; gap: 3mm; font-weight: 700; }
 .row .d { font-weight: 400; color: #666; white-space: nowrap; }
-.job, .edu { margin-bottom: 1.8mm; }
-main li { padding-left: 4mm; position: relative; }
-main li::before { content: "•"; position: absolute; left: 0.5mm; color: #3a5a9a; }
-.proj { margin-bottom: 1.2mm; }
+.job, .edu { margin-bottom: 1.6mm; }
+ul { list-style: disc; padding-left: 4mm; }
+li::marker { color: #3a5a9a; }
+.proj { margin-bottom: 1mm; }
 .proj a { color: #0b4fa8; text-decoration: underline; }
 .deg { color: #3a5a9a; }
+.skills p { margin-bottom: 0.6mm; }
 `,
-    `<aside>
+    `<header>
 <h1>${esc(c.name)}</h1>
 <p class="sub">${esc(c.title)}</p>
-<h2>${esc(c.headings.contact)}</h2>
-<ul>${contact.map((l) => `<li>${item(l)}</li>`).join("")}</ul>
-<h2>${esc(c.headings.skills)}</h2>
-<div class="skills">${skillsHtml(c)}</div>
-${c.languages ? `<h2>${esc(c.headings.languages)}</h2><ul>${c.languages.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
-</aside>
-<main>
+<p class="contact">${contact.map(item).join(" | ")}</p>
+</header>
 <section><h2>${esc(c.headings.summary)}</h2><p>${esc(c.summary)}</p></section>
+<section><h2>${esc(c.headings.education)}</h2>
+${c.education.map((e) => `<div class="edu"><div class="row"><span>${esc(e.school)}</span><span class="d">${esc(e.date)}</span></div><div class="deg">${esc(e.degree)}${e.meta ? " | " + esc(e.meta) : ""}</div>${ul(e.bullets)}</div>`).join("")}</section>
 <section><h2>${esc(c.headings.experience)}</h2>
 ${c.experience.map((e) => `<div class="job"><div class="row"><span>${esc(e.org)} – ${esc(e.role)}</span><span class="d">${esc(e.date)}</span></div>${ul(e.bullets)}</div>`).join("")}</section>
 <section><h2>${esc(c.headings.projects)}</h2>
 ${c.projects.map(project).join("")}</section>
-<section><h2>${esc(c.headings.education)}</h2>
-${c.education.map((e) => `<div class="edu"><div class="row"><span>${esc(e.school)}</span><span class="d">${esc(e.date)}</span></div><div class="deg">${esc(e.degree)}${e.meta ? " | " + esc(e.meta) : ""}</div>${ul(e.bullets)}</div>`).join("")}</section>
-</main>`,
+<section><h2>${esc(c.headings.skills)}</h2>
+<div class="skills">${c.skills.map((g) => `<p><b>${esc(g.heading)}:</b> ${esc(g.items.join(", "))}</p>`).join("")}</div></section>`,
   );
 
 const skillLine = (g) => g.items.join(g.items[0].includes(":") ? "; " : ", ");
@@ -182,7 +173,7 @@ const texMap = {
   "}": "\\}",
 };
 const tex = (s) => s.replace(/[\\~^&%$#_{}]/g, (ch) => texMap[ch]);
-const href = (l, text = l.text) => `\\href{${l.url.replace(/[\\%#]/g, (ch) => (ch === "\\" ? "\\\\" : "\\" + ch))}}{${tex(text)}}`;
+const href = (l, text = l.text) => `\\href{${l.url.replace(/[\\%#]/g, (ch) => (ch === "\\" ? "\\\\" : "\\" + ch))}}{\\mbox{${tex(text)}}}`;
 const texItems = (arr) =>
   `\\begin{itemize}\n${arr.map((b) => `\\item ${tex(b)}`).join("\n")}\n\\end{itemize}`;
 const texProject = (p) =>
@@ -230,7 +221,7 @@ const designs = {
   "archive/minimal": { ext: "html", fn: minimal },
   modern: { ext: "html", fn: modern },
   "archive/moderncv-banking": { ext: "tex", fn: (c) => moderncv(c, "banking", { geometry: "scale=0.92", hints: "28mm" }) },
-  "archive/moderncv-casual": { ext: "tex", fn: (c) => moderncv(c, "casual", { geometry: "left=16mm,right=16mm,top=10mm,bottom=26mm,footskip=12mm", hints: "28mm" }) },
+  "archive/moderncv-casual": { ext: "tex", fn: (c) => moderncv(c, "casual", { geometry: "left=14mm,right=14mm,top=8mm,bottom=18mm,footskip=10mm", hints: "28mm" }) },
 };
 
 for (const [name, d] of Object.entries(designs)) {
