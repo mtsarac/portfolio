@@ -11,7 +11,7 @@ export const content = {
   en: {
     lang: "en",
     name: "Muhammet Saraç",
-    title: "Junior Full-Stack Developer · .NET, React",
+    title: "Junior Software Developer and IT Support · .NET, React, Linux",
     pdfTitle: "Muhammet Saraç - CV",
     headings: {
       summary: "Summary",
@@ -23,14 +23,14 @@ export const content = {
       languages: "Languages",
     },
     summary:
-      "Backend-focused junior software developer working with C#/.NET, PostgreSQL and React. Built a multi-tenant backup platform and an offline-first mail client during a software internship. Seeking junior software developer roles.",
+      "Junior software developer and IT support candidate working with C#/.NET, PostgreSQL, React, Linux and Docker. During internships at FLAP Yazılım and ADM Elektrik Dağıtım I built a multi-tenant backup platform, an offline-first mail client and a PostgreSQL database for IT inventory, and I built Wanetra, a self-hosted internet and WAN health monitor. Seeking junior software developer or IT support roles.",
     languages: ["English (C1)"],
     skills: [
       { heading: "Languages", items: ["C#, SQL, TypeScript, Python"] },
       { heading: "Backend", items: ["ASP.NET Core, EF Core, NestJS, REST APIs"] },
       { heading: "Frontend and Mobile", items: ["React, Flutter, React Native"] },
       { heading: "Databases", items: ["PostgreSQL, MS SQL Server, SQLite"] },
-      { heading: "Tools", items: ["Git/GitHub, Docker, Linux"] },
+      { heading: "Tools and IT", items: ["Git/GitHub, Docker, Linux, network monitoring"] },
       { heading: "Spoken languages", items: ["Turkish (native), English (C1)"] },
     ],
     experience: [
@@ -49,8 +49,8 @@ export const content = {
         role: "IT Intern, Denizli",
         date: "Jul – Aug 2026",
         bullets: [
-          "Designed and built a PostgreSQL database for IT inventory and warehouse stock (8 tables, 10+ triggers, 10 functions).",
-          "Wrote a requirements case study for a customer request (scope, requirements, wireframes) and built a React + TypeScript prototype.",
+          "Designed and built a PostgreSQL database for IT inventory and warehouse stock with 8 tables, 10+ triggers and 10 functions.",
+          "Wrote a requirements case study for a customer request covering scope, requirements and wireframes, and built a React + TypeScript prototype.",
           "Analysed SAP ABAP transport, Jira and Qlik workflows.",
         ],
       },
@@ -82,20 +82,20 @@ export const content = {
         degree: "BSc Computer Engineering",
         date: "2022 – 2026",
         meta: "GPA: 3.34 | Honor Student",
-        bullets: ["Relevant courses: databases, data structures and algorithms, software engineering."],
+        bullets: ["Relevant courses: databases, data structures and algorithms, operating systems, computer networks, cloud computing, software engineering."],
       },
       {
         school: "University of Maribor",
         degree: "Erasmus",
         date: "Feb – Jul 2025",
-        bullets: ["Erasmus exchange, OOP with C++."],
+        bullets: ["Erasmus exchange, object-oriented programming with C++, 3D animation and graphics with Blender."],
       },
     ],
   },
   tr: {
     lang: "tr",
     name: "Muhammet Saraç",
-    title: "Junior Full-Stack Geliştirici · .NET, React",
+    title: "Junior Yazılım Geliştirici ve BT Destek · .NET, React, Linux",
     pdfTitle: "Muhammet Saraç - CV",
     headings: {
       summary: "Özet",
@@ -107,14 +107,14 @@ export const content = {
       languages: "Diller",
     },
     summary:
-      "C#/.NET, PostgreSQL ve React ile çalışan, backend odaklı junior yazılım geliştirici. Yazılım stajında çok kiracılı bir yedekleme platformu ve çevrimdışı öncelikli bir mail istemcisi geliştirdim. Junior yazılım geliştirici pozisyonları arıyorum.",
+      "C#/.NET, PostgreSQL, React, Linux ve Docker ile çalışan junior yazılım geliştirici ve BT destek adayıyım. FLAP Yazılım ve ADM Elektrik Dağıtım stajlarında çok kiracılı bir yedekleme platformu, çevrimdışı öncelikli bir mail istemcisi ve BT envanteri için PostgreSQL veritabanı geliştirdim; kendi sunucumda barındırdığım internet ve WAN sağlık izleyicisi Wanetra'yı da geliştirdim. Junior yazılım geliştirici veya BT destek pozisyonları arıyorum.",
     languages: ["İngilizce (C1)"],
     skills: [
       { heading: "Diller", items: ["C#, SQL, TypeScript, Python"] },
       { heading: "Backend", items: ["ASP.NET Core, EF Core, NestJS, REST API"] },
       { heading: "Frontend ve Mobil", items: ["React, Flutter, React Native"] },
       { heading: "Veritabanı", items: ["PostgreSQL, MS SQL Server, SQLite"] },
-      { heading: "Araçlar", items: ["Git/GitHub, Docker, Linux"] },
+      { heading: "Araçlar ve BT", items: ["Git/GitHub, Docker, Linux, ağ izleme"] },
       { heading: "Yabancı dil", items: ["Türkçe (anadili), İngilizce (C1)"] },
     ],
     experience: [
@@ -133,7 +133,7 @@ export const content = {
         role: "BT Stajyeri, Denizli",
         date: "Tem – Ağu 2026",
         bullets: [
-          "BT envanteri ve depo stoğu için PostgreSQL veritabanı tasarlayıp geliştirdim (8 tablo, 10'dan fazla trigger, 10 fonksiyon).",
+          "BT envanteri ve depo stoğu için 8 tablo, 10'dan fazla trigger ve 10 fonksiyondan oluşan PostgreSQL veritabanı tasarlayıp geliştirdim.",
           "Bir müşteri talebi için kapsam, gereksinim ve wireframe içeren vaka çalışması hazırladım, React + TypeScript prototipi geliştirdim.",
           "SAP ABAP transport, Jira ve Qlik süreçlerini inceledim.",
         ],
@@ -166,13 +166,13 @@ export const content = {
         degree: "Bilgisayar Mühendisliği Lisans",
         date: "2022 – 2026",
         meta: "GNO: 3.34 | Onur Öğrencisi",
-        bullets: ["İlgili dersler: veritabanları, veri yapıları ve algoritmalar, yazılım mühendisliği."],
+        bullets: ["İlgili dersler: veritabanları, veri yapıları ve algoritmalar, işletim sistemleri, bilgisayar ağları, bulut bilişim, yazılım mühendisliği."],
       },
       {
         school: "Maribor Üniversitesi",
         degree: "Erasmus",
         date: "Şubat – Temmuz 2025",
-        bullets: ["Erasmus değişim programı, C++ ile OOP."],
+        bullets: ["Erasmus değişim programı, C++ ile nesne yönelimli programlama, Blender ile 3D animasyon ve grafik."],
       },
     ],
   },

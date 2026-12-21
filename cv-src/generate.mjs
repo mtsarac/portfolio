@@ -221,7 +221,7 @@ const designs = {
   "archive/minimal": { ext: "html", fn: minimal },
   modern: { ext: "html", fn: modern },
   "archive/moderncv-banking": { ext: "tex", fn: (c) => moderncv(c, "banking", { geometry: "scale=0.92", hints: "28mm" }) },
-  "archive/moderncv-casual": { ext: "tex", fn: (c) => moderncv(c, "casual", { geometry: "left=16mm,right=16mm,top=10mm,bottom=26mm,footskip=12mm", hints: "28mm" }) },
+  "archive/moderncv-casual": { ext: "tex", fn: (c) => moderncv(c, "casual", { geometry: "left=14mm,right=14mm,top=8mm,bottom=18mm,footskip=10mm", hints: "28mm" }) },
 };
 
 for (const [name, d] of Object.entries(designs)) {
