@@ -11,7 +11,7 @@ export const content = {
   en: {
     lang: "en",
     name: "Muhammet Saraç",
-    title: "Junior Software Developer and IT Support · .NET, React, Linux",
+    title: "Junior Full-Stack Developer · .NET, React",
     pdfTitle: "Muhammet Saraç - CV",
     headings: {
       summary: "Summary",
@@ -95,7 +95,7 @@ export const content = {
   tr: {
     lang: "tr",
     name: "Muhammet Saraç",
-    title: "Junior Yazılım Geliştirici ve BT Destek · .NET, React, Linux",
+    title: "Junior Full-Stack Geliştirici · .NET, React",
     pdfTitle: "Muhammet Saraç - CV",
     headings: {
       summary: "Özet",
