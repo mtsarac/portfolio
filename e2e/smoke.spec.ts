@@ -1,4 +1,4 @@
-import { test, expect, type Locator, type Page } from '@playwright/test'
+import { test, expect, type Locator, type Page, type Route } from '@playwright/test'
 
 const SECTION_IDS = ['hero', 'projects', 'experience', 'skills', 'about', 'contact']
 
@@ -183,3 +183,93 @@ test('sends a legacy case study hash to the Turkish page when Turkish is remembe
   await expect(page).toHaveURL(/\/tr\/case-study\/backup-platform\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Backup Platform')
 })
+
+const WANETRA_RELEASE_URL = 'https://api.github.com/repos/mtsarac/Wanetra/releases/latest'
+const WANETRA_RELEASE_TAG = 'v9.8.7'
+const WANETRA_DESTINATION_EN = 'Source on GitHub, actively developed'
+const WANETRA_DESTINATION_TR = "GitHub'da kaynak kodu, aktif geliştirme"
+const WANETRA_WITH_RELEASE_EN = `${WANETRA_DESTINATION_EN}, latest release ${WANETRA_RELEASE_TAG}`
+const WANETRA_WITH_RELEASE_TR = `${WANETRA_DESTINATION_TR}, son sürüm ${WANETRA_RELEASE_TAG}`
+
+const WANETRA_FAILURES = [
+  { name: 'an API error', reply: (route: Route) => route.fulfill({ status: 500, json: { message: 'server error' }, headers: { 'access-control-allow-origin': '*' } }) },
+  { name: 'a rate limit', reply: (route: Route) => route.fulfill({ status: 403, json: { message: 'API rate limit exceeded' }, headers: { 'access-control-allow-origin': '*' } }) },
+  { name: 'a malformed tag', reply: (route: Route) => route.fulfill({ json: { tag_name: 'not-a-version' }, headers: { 'access-control-allow-origin': '*' } }) },
+  { name: 'a network failure', reply: (route: Route) => route.abort('failed') },
+]
+
+function fulfillWanetraRelease(route: Route) {
+  return route.fulfill({ json: { tag_name: WANETRA_RELEASE_TAG }, headers: { 'access-control-allow-origin': '*' } })
+}
+
+test('wanetra card shows the latest release from the API in English', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  await page.route(WANETRA_RELEASE_URL, fulfillWanetraRelease)
+
+  await page.goto('/')
+
+  const destination = page.getByText(WANETRA_WITH_RELEASE_EN, { exact: true })
+  await expect(destination).toBeVisible()
+  expect(await destination.evaluate((element) => element.textContent)).toBe(WANETRA_WITH_RELEASE_EN)
+  expect(errors.filter((text) => /hydrat|Content Security Policy/i.test(text))).toEqual([])
+})
+
+test('wanetra card shows the latest release from the API in Turkish', async ({ page }) => {
+  await page.route(WANETRA_RELEASE_URL, fulfillWanetraRelease)
+
+  await page.goto('/tr/')
+
+  await expect(page.getByText(WANETRA_WITH_RELEASE_TR, { exact: true })).toBeVisible()
+})
+
+for (const failure of WANETRA_FAILURES) {
+  for (const [path, destination] of [['/', WANETRA_DESTINATION_EN], ['/tr/', WANETRA_DESTINATION_TR]] as const) {
+    test(`wanetra card keeps a clean sentence without a version on ${failure.name} at ${path}`, async ({ page }) => {
+      await page.route(WANETRA_RELEASE_URL, failure.reply)
+
+      await page.goto(path)
+
+      await expect(page.getByText(destination, { exact: true })).toBeVisible()
+    })
+  }
+}
+
+for (const [path, destination, releaseWord, versionPattern] of [
+  ['/', WANETRA_DESTINATION_EN, 'latest release', /actively developed[^<]*\d+\.\d+\.\d+/],
+  ['/tr/', 'aktif geliştirme', 'son sürüm', /aktif geliştirme[^<]*\d+\.\d+\.\d+/],
+] as const) {
+  test(`prerendered HTML for ${path} has no Wanetra release`, async ({ request }) => {
+    const html = await (await request.get(path)).text()
+
+    expect(html).toContain(destination)
+    expect(html).not.toContain(releaseWord)
+    expect(html).not.toMatch(versionPattern)
+  })
+}
+
+for (const width of [1440, 390]) {
+  for (const [path, destination, withRelease] of [
+    ['/', WANETRA_DESTINATION_EN, WANETRA_WITH_RELEASE_EN],
+    ['/tr/', WANETRA_DESTINATION_TR, WANETRA_WITH_RELEASE_TR],
+  ] as const) {
+    test(`wanetra release text does not move the card actions at ${width}px on ${path}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      const cta = page.locator('#projects h3', { hasText: 'Wanetra' }).locator('..').locator('a').first()
+
+      await page.route(WANETRA_RELEASE_URL, (route) => route.abort('failed'))
+      await page.goto(path)
+      await expect(page.getByText(destination, { exact: true })).toBeVisible()
+      const withoutRelease = await cta.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)
+
+      await page.unroute(WANETRA_RELEASE_URL)
+      await page.route(WANETRA_RELEASE_URL, fulfillWanetraRelease)
+      await page.reload()
+      await expect(page.getByText(withRelease, { exact: true })).toBeVisible()
+
+      expect(await cta.evaluate((element) => element.getBoundingClientRect().top + window.scrollY)).toBe(withoutRelease)
+    })
+  }
+}

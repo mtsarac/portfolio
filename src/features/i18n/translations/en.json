@@ -152,7 +152,8 @@
       "label": "Source on GitHub",
       "name": "Wanetra",
       "desc": "A self-hosted internet and WAN health monitoring app for homelabs. ASP.NET Core backend with SQLite and EF Core, a React/TypeScript frontend, LibreSpeed-compatible tests, and Prometheus metrics, packaged as a single Docker container.",
-      "destination": "Source on GitHub, actively developed, latest release v0.4.3",
+      "destination": "Source on GitHub, actively developed",
+      "destinationWithRelease": ", latest release {version}",
       "cta": "View on GitHub"
     }
   },
