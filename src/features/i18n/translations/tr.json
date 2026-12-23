@@ -152,7 +152,8 @@
       "label": "GitHub'da kaynak kodu",
       "name": "Wanetra",
       "desc": "Ev sunucuları için kendi sunucunuzda barındırabileceğiniz internet ve WAN sağlığı izleme uygulaması. SQLite ve EF Core ile ASP.NET Core backend, React/TypeScript frontend, LibreSpeed uyumlu testler ve Prometheus metrikleri; tek bir Docker container olarak paketlenmiştir.",
-      "destination": "GitHub'da kaynak kodu, aktif geliştirme, son sürüm v0.4.3",
+      "destination": "GitHub'da kaynak kodu, aktif geliştirme",
+      "destinationWithRelease": ", son sürüm {version}",
       "cta": "GitHub'da görüntüle"
     }
   },
