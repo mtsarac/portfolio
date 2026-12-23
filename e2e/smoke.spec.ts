@@ -1,4 +1,4 @@
-import { test, expect, type Locator, type Page } from '@playwright/test'
+import { test, expect, type Locator, type Page, type Route } from '@playwright/test'
 
 const SECTION_IDS = ['hero', 'projects', 'experience', 'skills', 'about', 'contact']
 
@@ -183,3 +183,51 @@ test('sends a legacy case study hash to the Turkish page when Turkish is remembe
   await expect(page).toHaveURL(/\/tr\/case-study\/backup-platform\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Backup Platform')
 })
+
+const WANETRA_RELEASE_URL = 'https://api.github.com/repos/mtsarac/Wanetra/releases/latest'
+const WANETRA_DESTINATION_EN = 'Source on GitHub, actively developed, latest release'
+const WANETRA_DESTINATION_TR = "GitHub'da kaynak kodu, aktif geliştirme, son sürüm"
+
+const WANETRA_FAILURES = [
+  { name: 'an API error', reply: (route: Route) => route.fulfill({ status: 500, json: { message: 'server error' }, headers: { 'access-control-allow-origin': '*' } }) },
+  { name: 'a rate limit', reply: (route: Route) => route.fulfill({ status: 403, json: { message: 'API rate limit exceeded' }, headers: { 'access-control-allow-origin': '*' } }) },
+  { name: 'a malformed tag', reply: (route: Route) => route.fulfill({ json: { tag_name: 'not-a-version' }, headers: { 'access-control-allow-origin': '*' } }) },
+  { name: 'a network failure', reply: (route: Route) => route.abort('failed') },
+]
+
+test('wanetra card shows the latest release from the API in English', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  await page.route(WANETRA_RELEASE_URL, (route) =>
+    route.fulfill({ json: { tag_name: 'v9.8.7' }, headers: { 'access-control-allow-origin': '*' } }),
+  )
+
+  await page.goto('/')
+
+  const destination = page.getByText(`${WANETRA_DESTINATION_EN} v9.8.7`, { exact: true })
+  await expect(destination).toBeVisible()
+  expect(await destination.evaluate((element) => element.textContent)).toBe(`${WANETRA_DESTINATION_EN} v9.8.7`)
+  expect(errors.filter((text) => /hydrat|Content Security Policy/i.test(text))).toEqual([])
+})
+
+test('wanetra card shows the latest release from the API in Turkish', async ({ page }) => {
+  await page.route(WANETRA_RELEASE_URL, (route) =>
+    route.fulfill({ json: { tag_name: 'v9.8.7' }, headers: { 'access-control-allow-origin': '*' } }),
+  )
+
+  await page.goto('/tr/')
+
+  await expect(page.getByText(`${WANETRA_DESTINATION_TR} v9.8.7`, { exact: true })).toBeVisible()
+})
+
+for (const failure of WANETRA_FAILURES) {
+  test(`wanetra card keeps a clean sentence without a version on ${failure.name}`, async ({ page }) => {
+    await page.route(WANETRA_RELEASE_URL, failure.reply)
+
+    await page.goto('/')
+
+    await expect(page.getByText(WANETRA_DESTINATION_EN, { exact: true })).toBeVisible()
+  })
+}

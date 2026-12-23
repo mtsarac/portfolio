@@ -5,6 +5,7 @@ import { Section } from '../../components/Section'
 import SpotlightCard from '../../components/SpotlightCard'
 import { projects, type ProjectId, type ProjectStackItem } from './projectsData'
 import { pathFor } from '../routing/siteRoutes'
+import { useWanetraReleaseTag } from '../../hooks/useWanetraReleaseTag'
 
 function ProjectCard({
   projectId,
@@ -13,6 +14,7 @@ function ProjectCard({
   desc,
   stack,
   destination,
+  releaseTag,
   cta,
   href = '#contact',
   external = false,
@@ -25,6 +27,7 @@ function ProjectCard({
   desc: string
   stack: ProjectStackItem[]
   destination: string
+  releaseTag?: string | null
   cta: string
   href?: string
   external?: boolean
@@ -65,6 +68,12 @@ function ProjectCard({
       </ul>
       <p className="mt-4 text-xs text-neutral-500 dark:text-neutral-400">
         {destination}
+        {releaseTag !== undefined && (
+          <>
+            {releaseTag && ' '}
+            <span className="inline-block min-w-[7ch]">{releaseTag ?? ''}</span>
+          </>
+        )}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-4">
         <a
@@ -105,6 +114,7 @@ function ProjectCard({
 
 export function ProjectsSection() {
   const { t } = useI18n()
+  const wanetraReleaseTag = useWanetraReleaseTag()
 
   return (
     <Section id="projects" title={t("projects.title")}>
@@ -118,6 +128,7 @@ export function ProjectsSection() {
             desc={t(`projects.${i18nKey}.desc`)}
             stack={stack}
             destination={t(`projects.${i18nKey}.destination`)}
+            releaseTag={projectId === 'wanetra' ? wanetraReleaseTag : undefined}
             cta={t(`projects.${i18nKey}.cta`)}
             href={href}
             external={external}
