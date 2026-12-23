@@ -66,14 +66,9 @@ function ProjectCard({
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-xs text-neutral-500 dark:text-neutral-400">
+      <p className={`mt-4 text-xs text-neutral-500 dark:text-neutral-400 ${releaseTag !== undefined ? 'min-h-8' : ''}`}>
         {destination}
-        {releaseTag !== undefined && (
-          <>
-            {releaseTag && ' '}
-            <span className="inline-block min-w-[7ch]">{releaseTag ?? ''}</span>
-          </>
-        )}
+        {releaseTag ? t('projects.wanetra.destinationWithRelease').replace('{version}', releaseTag) : ''}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-4">
         <a

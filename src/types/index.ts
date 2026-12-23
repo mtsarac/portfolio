@@ -129,6 +129,7 @@ export interface Translations {
       name: string
       desc: string
       destination: string
+      destinationWithRelease: string
       cta: string
     }
   }
